@@ -149,13 +149,52 @@ if (array_parcelles.length) {
     layers[parcelles_name].addTo(map);
 }
 
-L.control.layers({}, layers, {position: 'bottomleft'}).addTo(map);
+
+const allParcellesLayers = L.layerGroup();
+
+for(name in layers) {
+    layers[name].addTo(allParcellesLayers);
+}
+
+layers[parcelles_name].addTo(allParcellesLayers);
+
+
+const overlayAllParcellesLayers = {
+  "Tout": allParcellesLayers,
+}
+
+const control = L.control.layers({}, layers, { position: 'bottomleft' }).addTo(map);
+
+
+for (label in overlayAllParcellesLayers) {
+  overlayAllParcellesLayers[label].addTo(map)
+  control.addOverlay(overlayAllParcellesLayers[label], label);
+;
+}
+
+L.Control.Layers.include({
+  addOverlay: function () {
+    for (const i in this._layers) {
+      // console.log(this._layers);
+      if (this._layers[i].overlay) {
+        if (!this._map.hasLayer(this._layers[i].layer)) {
+          this._map.addLayer(this._layers[i].layer)
+        }
+      }
+    }
+  },
+})
+
 map.addEventListener('overlayadd', function(e) {
     for(name in layers) {
         layers[name].bringToFront();
     }
     if (array_parcelles.length) {
         layers[parcelles_name].bringToFront();
+    }
+
+    for (label in overlayAllParcellesLayers) {
+      overlayAllParcellesLayers.addOverlay();
     }
 });
 
