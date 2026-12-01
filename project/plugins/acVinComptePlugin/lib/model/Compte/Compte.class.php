@@ -88,6 +88,14 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
         return str_replace("{TEXT}","", $this->mot_de_passe);
     }
 
+    public function getCodeOublie() {
+        if(strpos($this->mot_de_passe, "{OUBLIE}") === false) {
+            return null;
+        }
+
+        return str_replace("{OUBLIE}","", $this->mot_de_passe);
+    }
+
     public static function transformTag($tag) {
         $tag = strtolower(KeyInflector::unaccent($tag));
         return preg_replace('/[^a-z0-9éàùèêëïç]+/', '_', $tag);
@@ -178,12 +186,7 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
         return false;
     }
 
-    public function save() {
-        if(SocieteConfiguration::getInstance()->isDisableSave()) {
-
-            throw new Exception("L'enregistrement des sociétés, des établissements et des comptes sont désactivés");
-        }
-
+    public function updateTags() {
         $this->tags->remove('automatique');
         $this->tags->add('automatique');
         if ($this->exist('teledeclaration_active') && $this->teledeclaration_active) {
@@ -194,8 +197,6 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
         if ($this->exist('region') && $this->region && (ConfigurationClient::getInstance()->isGiilda() || $this->region == EtablissementClient::REGION_HORS_REGION)) {
             $this->addTag('automatique', 'region_'.$this->region);
         }
-
-        $this->compte_type = CompteClient::getInstance()->createTypeFromOrigines($this->origines);
 
         $societe = $this->getSociete();
         if ($this->isSocieteContact()) {
@@ -214,6 +215,23 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
                 $this->addTag('automatique', 'teledeclaration_active');
             }
         }
+        $compte_with_motdepasse = false;
+        if (($this->compte_type == CompteClient::TYPE_COMPTE_ETABLISSEMENT) && ($this->getSociete()->identifiant == $this->getLogin())) {
+            $compte_with_motdepasse = $this->getSociete()->getMasterCompte();
+        } elseif (($this->compte_type == CompteClient::TYPE_COMPTE_SOCIETE) && !count($this->getSociete()->etablissements)) {
+            $compte_with_motdepasse = $this;
+        } elseif (($this->compte_type == CompteClient::TYPE_COMPTE_INTERLOCUTEUR) && $this->identifiant == $this->getLogin()) {
+            $compte_with_motdepasse = $this;
+        }
+        if ($compte_with_motdepasse) {
+            if ($compte_with_motdepasse->isMotDePasseOublie()) {
+                $this->addTag('automatique', 'compte_motdepasse_oublie');
+                $this->addTag('automatique', 'compte_motdepasse_actif');
+            }
+            if ($compte_with_motdepasse->isMotDePasseCree()) {
+                $this->addTag('automatique', 'compte_motdepasse_actif');
+            }
+        }
 
         if ($this->isEtablissementContact()) {
             $this->addTag('automatique', 'Etablissement');
@@ -222,6 +240,9 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
             $this->etablissement_informations->ppm = $this->getEtablissement()->ppm;
             if ($this->getEtablissement()->region) {
                 $this->add('region', $this->getEtablissement()->region);
+            }
+            if ($this->getEtablissement()->nature_inao == EtablissementClient::NATURE_INAO_CONDITIONNEUR_CONTINU) {
+                $this->addTag('automatique', EtablissementClient::NATURE_INAO_CONDITIONNEUR_CONTINU);
             }
         } elseif ($this->isSocieteContact()) {
             $cvis = array();
@@ -249,32 +270,6 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
             $this->addTag('automatique', 'Interlocuteur');
         }
 
-        $this->compte_type = CompteClient::getInstance()->createTypeFromOrigines($this->origines);
-        $this->interpro = "INTERPRO-declaration";
-
-        $this->updateNomAAfficher();
-
-        $this->societe_informations->type = $societe->type_societe;
-        $this->societe_informations->raison_sociale = $societe->raison_sociale;
-        $this->societe_informations->adresse = $societe->siege->adresse;
-        $this->societe_informations->adresse_complementaire = $societe->siege->adresse_complementaire;
-        $this->societe_informations->code_postal = $societe->siege->code_postal;
-        $this->societe_informations->commune = $societe->siege->commune;
-        $this->societe_informations->email = $societe->email;
-        $this->societe_informations->siret = $societe->siret;
-
-        $this->societe_informations->fax = $societe->fax;
-
-        $new = $this->isNew();
-
-        if($this->compte_type == CompteClient::TYPE_COMPTE_INTERLOCUTEUR && $this->isSameAdresseThanSociete()) {
-            CompteGenerique::pullAdresse($this, $societe->getMasterCompte());
-        }
-
-        if($this->compte_type == CompteClient::TYPE_COMPTE_INTERLOCUTEUR && $this->isSameContactThanSociete()) {
-            CompteGenerique::pullContact($this, $societe->getMasterCompte());
-        }
-
         if($this->exist('en_alerte') && $this->en_alerte){
             $this->addTag('automatique', 'en_alerte');
         }
@@ -299,6 +294,46 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
         }
 
         $this->updateTagsGroupes();
+
+    }
+
+    public function save() {
+        if(SocieteConfiguration::getInstance()->isDisableSave()) {
+
+            throw new Exception("L'enregistrement des sociétés, des établissements et des comptes sont désactivés");
+        }
+
+        $this->updateTags();
+
+        $societe = $this->getSociete();
+
+        $this->compte_type = CompteClient::getInstance()->createTypeFromOrigines($this->origines);
+
+        if($this->compte_type == CompteClient::TYPE_COMPTE_INTERLOCUTEUR && $this->isSameAdresseThanSociete()) {
+            CompteGenerique::pullAdresse($this, $societe->getMasterCompte());
+        }
+
+        if($this->compte_type == CompteClient::TYPE_COMPTE_INTERLOCUTEUR && $this->isSameContactThanSociete()) {
+            CompteGenerique::pullContact($this, $societe->getMasterCompte());
+        }
+
+        $this->compte_type = CompteClient::getInstance()->createTypeFromOrigines($this->origines);
+        $this->interpro = "INTERPRO-declaration";
+
+        $this->updateNomAAfficher();
+
+        $this->societe_informations->type = $societe->type_societe;
+        $this->societe_informations->raison_sociale = $societe->raison_sociale;
+        $this->societe_informations->adresse = $societe->siege->adresse;
+        $this->societe_informations->adresse_complementaire = $societe->siege->adresse_complementaire;
+        $this->societe_informations->code_postal = $societe->siege->code_postal;
+        $this->societe_informations->commune = $societe->siege->commune;
+        $this->societe_informations->email = $societe->email;
+        $this->societe_informations->siret = $societe->siret;
+
+        $this->societe_informations->fax = $societe->fax;
+
+        $new = $this->isNew();
 
         parent::save();
 
@@ -409,6 +444,22 @@ class Compte extends BaseCompte implements InterfaceCompteGenerique {
 
     public function getCompteType() {
         return CompteClient::getInstance()->createTypeFromOrigines($this->origines);
+    }
+
+    public function isMotDePasseOublie() {
+        return ($this->getStatutTeledeclarant() == CompteClient::STATUT_TELEDECLARANT_OUBLIE);
+    }
+
+    public function isMotDePasseCree() {
+        return ($this->getStatutTeledeclarant() == CompteClient::STATUT_TELEDECLARANT_INSCRIT);
+    }
+
+    public function isMotDePasseACreer() {
+        return ($this->getStatutTeledeclarant() == CompteClient::STATUT_TELEDECLARANT_NOUVEAU);
+    }
+
+    public function isMotDePasseInactif() {
+        return ($this->getStatutTeledeclarant() == CompteClient::STATUT_TELEDECLARANT_INACTIF);
     }
 
     public function getStatutTeledeclarant() {

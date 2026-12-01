@@ -645,16 +645,16 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
         return $lots;
     }
 
-	public function getLotsByOperateursAndActivite()
-	{
-		$lotsByOperateurs = $this->getLotsByOperateurs();
-		$lots = array();
-		foreach ($lotsByOperateurs as $operateur => $lotsOperateur) {
-			$habilitationDeclarant = HabilitationClient::getInstance()->getLastHabilitation($operateur);
-			$lots[$this->buildCleHabilitations($habilitationDeclarant->getActivitesHabilites())][$operateur] = $lotsOperateur;
-		}
-		return $lots;
-	}
+    public function getLotsByOperateursAndActivite()
+    {
+        $lotsByOperateurs = $this->getLotsByOperateurs();
+        $lots = array();
+        foreach ($lotsByOperateurs as $operateur => $lotsOperateur) {
+            $l = $lotsOperateur[0];
+            $lots[$l->getEtablissement()->famille.' '.$l->getEtablissement()->nature_inao][$operateur] = $lotsOperateur;
+        }
+        return $lots;
+    }
 
     public function buildCleHabilitations($habilitations)
     {
@@ -935,10 +935,18 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
 					$lots[] = $lot;
 				}
 			}
-			$this->array_tri = [DegustationClient::DEGUSTATION_TRI_NUMERO_ANONYMAT];
+            if ($this->isDegustationExternalisee()) {
+                $this->array_tri = [DegustationClient::DEGUSTATION_TRI_OPERATEUR];
+            } else {
+                $this->array_tri = [DegustationClient::DEGUSTATION_TRI_NUMERO_ANONYMAT];
+            }
 			usort($lots, array($this, "sortLotsByThisTri"));
  		 	return $lots;
 		}
+
+        public function isDegustationExternalisee() {
+            return ($this->exist('externalisee') && $this->externalisee);
+        }
 
         public function cleanLotsNonAnonymisable(){
 			$this->fillDocToSaveFromLots();
@@ -969,8 +977,10 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
 
         public function getTri() {
             $tri = $this->_get('tri');
+            $tri_array = array(DegustationClient::DEGUSTATION_TRI_GENRE, DegustationClient::DEGUSTATION_TRI_COULEUR, DegustationClient::DEGUSTATION_TRI_APPELLATION, DegustationClient::DEGUSTATION_TRI_MILLESIME, DegustationClient::DEGUSTATION_TRI_CEPAGE);
+
             if (!$tri) {
-                $tri = 'Genre|Couleur|Appellation|Millesime|Cépage';
+                $tri = implode("|", $tri_array);
                 $this->_set('tri', $tri);
             }
             return $tri;
@@ -1512,13 +1522,19 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
         public function getLotsByNumDossierNumArchive(){
             $lots = array();
             foreach ($this->getLots() as $lot) {
-              $lots[$lot->numero_dossier][$lot->numero_archive] = $lot;
+              $lots[$lot->numero_dossier][$lot->numero_archive][$lot->unique_id] = $lot;
             }
 
             return $lots;
         }
 
-        public function getLotByNumDossierNumArchive($numero_dossier, $numero_archive){
+        public function getLotByUniqueId($unique_id) {
+            $ids = explode('-', $unique_id);
+            print_r([$ids[2], $ids[3], $unique_id]);
+            return $this->getLotByNumDossierNumArchive($ids[2], $ids[3], $unique_id);
+        }
+
+        public function getLotByNumDossierNumArchive($numero_dossier, $numero_archive, $unique_id = null){
             $allLots = $this->getLotsByNumDossierNumArchive();
             if(!isset($allLots[$numero_dossier])){
                 return null;
@@ -1526,7 +1542,13 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
             if(!isset($allLots[$numero_dossier][$numero_archive])){
                 return null;
             }
-            return $allLots[$numero_dossier][$numero_archive];
+            if (!$unique_id) {
+                if (count($allLots[$numero_dossier][$numero_archive]) > 1) {
+                    throw new sfException('il existe plusieurs lots '.$numero_dossier.'/'.$numero_archive);
+                }
+                return current($allLots[$numero_dossier][$numero_archive]);
+            }
+            return $allLots[$numero_dossier][$numero_archive][$unique_id];
         }
 
 		public function getOdg(){
@@ -1880,6 +1902,11 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
             return $this->buildMouvementsFacturesVolume($cotisation, $filters, true);
 		}
 
+
+
+        public function getFacturationVolumeDeguste($cotisation, TemplateFactureCotisationCallbackParameters $filters = null){
+            return $this->buildMouvementsFacturesVolume($cotisation, $filters);
+        }
         public function buildMouvementsFacturesVolumeDeguste($cotisation, TemplateFactureCotisationCallbackParameters $filters){
             return $this->buildMouvementsFacturesVolume($cotisation, $filters);
         }
