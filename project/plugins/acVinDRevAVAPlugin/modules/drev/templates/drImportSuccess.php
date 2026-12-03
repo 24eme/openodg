@@ -11,7 +11,9 @@
 <p>Si vous avez déjà télédéclaré votre déclaration de production ou de récolte de récolte et que la récupération de vos données ne s'est pas faite correctement, veuillez contacter l'ODG-AVA</p>
 
 <div class="row row-margin row-button">
+    <?php if(!$drev->hasDROrSV()): ?>
     <div class="col-xs-6"><a href="<?php echo url_for("drev_delete", $drev) ?>" class="btn btn-default btn-lg btn-upper"><span class="eleganticon arrow_carrot-left"></span>&nbsp;&nbsp;Annuler et revenir plus tard</a></div>
+    <?php endif; ?>
     <div class="col-xs-6 text-right">
         <a class="btn btn-link" href="<?php echo url_for("drev_revendication", $drev) ?>"><small>Continuer sans la déclaration de production ou de récolte</a><span class="eleganticon arrow_carrot-right"></span>
     </div>
