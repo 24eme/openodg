@@ -36,7 +36,7 @@
 
 <p>Le : <?php echo date('d/m/Y'); ?></p>
 <p>Madame, Monsieur,</p>
-<p>Voici une demande de prélèvement pour la dégustation du <?php $date = date_create($degustation->date); echo $date->format("d/m/Y"); ?> sur la campagne <strong><?php echo $degustation->campagne ?></strong>. Les opérateurs sont les suivants avec le détail des lots à prélever :</p>
+<p>Voici une demande de prélèvement pour la dégustation n° <?php echo str_replace('DEGUSTATION-', '', $degustation); ?> sur la campagne <strong><?php echo $degustation->campagne ?></strong>. Les opérateurs sont les suivants avec le détail des lots à prélever :</p>
 
 <ul>
 <?php foreach ($lots as $famille => $operateurs): ?>
