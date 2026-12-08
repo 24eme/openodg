@@ -115,8 +115,8 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                                         </label>
                                     </td>
 									<td><?php echo $parcelle->getAppellationLibelle((isset($form['produits'][$parcelle->getHashForKey()]['vtsgn']))); ?>
-                                    <?php if(strpos($appellationNode->getHash(), 'LIEUDIT') !== null): ?>
-                                    <?php $aires = array_keys($parcelle->getParcelleParcellaire()->getIsInAires()->getRawValue()) ?>
+                                    <?php if(is_object($appellationNode) && strpos($appellationNode->getHash(), 'LIEUDIT') !== false): ?>
+                                    <?php $aires = $parcelle->getParcelleParcellaire() ? array_keys($parcelle->getParcelleParcellaire()->getIsInAires()->getRawValue()) : [] ?>
                                     <?php $aires = array_filter($aires, function($value) { return strpos($value, 'Alsace Lieu-dit élargi') === 0; }); ?>
                                     <?php array_walk($aires, function(&$item) { $item = str_replace('Alsace Lieu-dit élargi ', '', $item); }); ?>
                                     <?php if(count($aires)): ?><p style="cursor: help; margin: 0; text-decoration: underline dotted;" title="Cette parcelle est sur les aires : <?php echo implode(", ", $aires) ?>" class="small text-muted"><?php echo implode(", ", $aires) ?></p><?php endif; ?><?php endif; ?></td>
