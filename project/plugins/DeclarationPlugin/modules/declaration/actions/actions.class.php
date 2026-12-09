@@ -277,6 +277,7 @@ class declarationActions extends sfActions {
             ksort($this->facets["Campagne"]);
             $campagnes = array_keys($this->facets["Campagne"]);
             $this->query['Campagne_max'] = "".array_pop($campagnes);
+            array_pop($campagnes);
             $this->query['Campagne_min'] = "".array_pop($campagnes);
         }else{
             $this->query['Campagne_min'] = $this->query['Campagne'];
