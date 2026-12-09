@@ -222,12 +222,12 @@
                 </p>
             <?php endif; ?>
 
-    <?php $nbDRDeclassements = count($chgtsProd[ChgtDenomClient::CHANGEMENT_TYPE_DR_DECLASSEMENT]); ?>
+    <?php $nbDRDeclassements = count($chgtsProd_declassements); ?>
     <?php if ($nbDRDeclassements): ?>
         <div style="margin-top: -10px; margin-bottom: 20px;">
             <p>Ce document à <?php echo $nbDRDeclassements ?> <?php if ($nbDRDeclassements > 1): ?> déclassements <?php else: ?> déclassement <?php endif ?>sans revendication :</p>
             <ul>
-                <?php foreach ($chgtsProd[ChgtDenomClient::CHANGEMENT_TYPE_DR_DECLASSEMENT] as $c): ?>
+                <?php foreach ($chgtsProd_declassements as $c): ?>
                 <li><a href="<?php echo url_for('chgtdenom_visualisation', ['id' => $c->_id]) ?>"><?php echo $c->origine_produit_libelle ?><?php echo $c->origine_specificite ? " ".str_replace('déclassé', '', $c->origine_specificite) : null ?></a>
                     (<span style="text-decoration: underline dotted;cursor: help;" title="Volume imputé sur la L15 (Ligne P)">- <?php echo $c->origine_volume ?> hl</span>)
                 </li>
@@ -235,12 +235,12 @@
             </ul>
         </div>
     <?php endif ?>
-    <?php $nbDRSegments = count($chgtsProd[ChgtDenomClient::CHANGEMENT_TYPE_DR_CHGT_SEGMENT]); ?>
+    <?php $nbDRSegments = count($chgtsProd_segments); ?>
     <?php if ($nbDRSegments): ?>
         <div style="margin-top: -10px; margin-bottom: 20px;">
             <p>Ce document à <?php echo $nbDRSegments ?> <?php if ($nbDRSegments > 1): ?> changements de segment <?php else: ?> changement de segment <?php endif ?>sans revendication :</p>
             <ul>
-                <?php foreach ($chgtsProd[ChgtDenomClient::CHANGEMENT_TYPE_DR_CHGT_SEGMENT] as $c): ?>
+                <?php foreach ($chgtsProd_segments as $c): ?>
                 <li><a href="<?php echo url_for('chgtdenom_visualisation', ['id' => $c->_id]) ?>"><?php echo $c->changement_produit_libelle ?><?php echo $c->changement_specificite ? " ".str_replace('déclassé', '', $c->origine_specificite) : null ?></a>
                     (<span style="text-decoration: underline dotted;cursor: help;" title="Volume imputé sur la L15 (Ligne P)">+ <?php echo $c->changement_volume ?> hl</span>)
                 </li>
