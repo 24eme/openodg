@@ -1,9 +1,11 @@
 <?php use_javascript('lib/leaflet/leaflet.js'); ?>
 <?php use_javascript('lib/leaflet-gps/dist/leaflet-gps.min.js'); ?>
+<?php use_javascript('lib/leaflet-layers-tree/L.Control.Layers.Tree.js'); ?>
 
 <?php use_stylesheet('/js/lib/leaflet/leaflet.css'); ?>
 <?php use_stylesheet('/js/lib/leaflet/marker.css'); ?>
 <?php use_stylesheet('/js/lib/leaflet-gps/dist/leaflet-gps.min.css'); ?>
+<?php use_stylesheet('/js/lib/leaflet-layers-tree/L.Control.Layers.Tree.css'); ?>
 
 <div id="map" class="col-12" style="height: 580px; margin-bottom: 20px;">
 	<div class="leaflet-touch leaflet-bar">
