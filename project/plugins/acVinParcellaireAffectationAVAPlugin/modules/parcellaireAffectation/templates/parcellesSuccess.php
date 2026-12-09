@@ -115,8 +115,8 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                                         </label>
                                     </td>
 									<td><?php echo $parcelle->getAppellationLibelle((isset($form['produits'][$parcelle->getHashForKey()]['vtsgn']))); ?>
-                                    <?php if(strpos($appellationNode->getHash(), 'LIEUDIT') !== null): ?>
-                                    <?php $aires = array_keys($parcelle->getParcelleParcellaire()->getIsInAires()->getRawValue()) ?>
+                                    <?php if(is_object($appellationNode) && strpos($appellationNode->getHash(), 'LIEUDIT') !== false): ?>
+                                    <?php $aires = $parcelle->getParcelleParcellaire() ? array_keys($parcelle->getParcelleParcellaire()->getIsInAires()->getRawValue()) : [] ?>
                                     <?php $aires = array_filter($aires, function($value) { return strpos($value, 'Alsace Lieu-dit élargi') === 0; }); ?>
                                     <?php array_walk($aires, function(&$item) { $item = str_replace('Alsace Lieu-dit élargi ', '', $item); }); ?>
                                     <?php if(count($aires)): ?><p style="cursor: help; margin: 0; text-decoration: underline dotted;" title="Cette parcelle est sur les aires : <?php echo implode(", ", $aires) ?>" class="small text-muted"><?php echo implode(", ", $aires) ?></p><?php endif; ?><?php endif; ?></td>
@@ -172,7 +172,9 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
             <?php endif; ?>
         </div>
         <div class="col-xs-4 text-center">
-            <a target="_blank" href="<?php echo url_for('parcellaire_visualisation', array('id' => $parcellaire->getParcellaire()->_id)); ?>" class="btn btn-warning btn-md  btn-lg">Voir la carte</a>
+            <a target="_blank" href="<?php echo url_for('parcellaire_visualisation', array('id' => $parcellaire->getParcellaire()->_id)); ?>" class="btn btn-warning btn-md  btn-lg"><span style="display:flex; flex-direction:row; gap:7px;"><svg xmlns="http://www.w3.org/2000/svg" style="align-self:center;" width="16" height="16" fill="currentColor" class="bi bi-map" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
+            </svg>Voir la carte</span> </a>
         </div>
         <div class="col-xs-4 text-right">
             <?php if ($parcellaire->exist('etape') && $parcellaire->etape == ParcellaireAffectationEtapes::ETAPE_VALIDATION): ?>

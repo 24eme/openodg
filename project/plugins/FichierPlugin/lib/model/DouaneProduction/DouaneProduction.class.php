@@ -254,7 +254,7 @@ abstract class DouaneProduction extends Fichier implements InterfaceMouvementFac
         $colonneid = 0;
         $drev = DRevClient::getInstance()->retrieveRelatedDrev($this->identifiant, $this->getCampagne());
         foreach($this->donnees as $i => $donnee) {
-            if($habilitation && $habilitation->isHabiliteExterieur($donnee->produit, HabilitationClient::ACTIVITE_VINIFICATEUR)) {
+            if($habilitation && $habilitation->isHabiliteExterieur($donnee->produit, HabilitationClient::ACTIVITE_VINIFICATEUR, $this->date_depot)) {
                 continue;
             }
             $d = (object) $donnee->toArray();
