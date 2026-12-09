@@ -12,7 +12,8 @@ class drActions extends sfActions
             $this->drCommentaireValidationForm = new DRCommentaireValidationForm($this->dr);
         }
 
-        $this->chgtsProd = ChgtDenomClient::getInstance()->getChgtDenomProduction($this->dr->identifiant, $this->dr->campagne);
+        $this->chgtsProd_segments = ChgtDenomClient::getInstance()->getChgtDenomProduction($this->dr->identifiant, $this->dr->campagne, ChgtDenomClient::CHANGEMENT_TYPE_DR_CHGT_SEGMENT);
+        $this->chgtsProd_declassements = ChgtDenomClient::getInstance()->getChgtDenomProduction($this->dr->identifiant, $this->dr->campagne, ChgtDenomClient::CHANGEMENT_TYPE_DR_DECLASSEMENT);
     }
 
     public function executeApprobation(sfWebRequest $request)

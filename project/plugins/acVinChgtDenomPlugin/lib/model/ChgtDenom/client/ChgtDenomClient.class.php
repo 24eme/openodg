@@ -133,9 +133,9 @@ class ChgtDenomClient extends acCouchdbClient implements FacturableClient {
         return $chgtdenom;
     }
 
-    public function getChgtDenomProduction($identifiant, $campagne)
+    public function getChgtDenomProduction($identifiant, $campagne, $type = null)
     {
-        $chgts = [ChgtDenomClient::CHANGEMENT_TYPE_DR_CHGT_SEGMENT => [], ChgtDenomClient::CHANGEMENT_TYPE_DR_DECLASSEMENT => []];
+        $chgts = [ChgtDenomClient::CHANGEMENT_TYPE_DR_CHGT_SEGMENT => [], ChgtDenomClient::CHANGEMENT_TYPE_DR_DECLASSEMENT => [], 'ALL' => []];
 
         foreach ($this->getHistory($identifiant) as $chgt) {
             if (in_array(strtok($chgt->changement_origine_id_document, '-'), ['DR', 'SV11', 'SV12']) === false) {
@@ -151,9 +151,12 @@ class ChgtDenomClient extends acCouchdbClient implements FacturableClient {
             }
 
             $chgts[$chgt->changement_type][] = $chgt;
+            $chgts['ALL'][] = $chgt;
         }
-
-        return $chgts;
+        if (!$type) {
+            $type = 'ALL';
+        }
+        return $chgts[$type];
     }
 
     public function findFacturable($identifiant, $campagne) {
