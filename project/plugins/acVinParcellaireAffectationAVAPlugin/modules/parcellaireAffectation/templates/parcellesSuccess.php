@@ -119,7 +119,7 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                                     <?php $aires = $parcelle->getParcelleParcellaire() ? array_keys($parcelle->getParcelleParcellaire()->getIsInAires()->getRawValue()) : [] ?>
                                     <?php $aires = array_filter($aires, function($value) { return strpos($value, 'Alsace Lieu-dit élargi') === 0; }); ?>
                                     <?php array_walk($aires, function(&$item) { $item = str_replace('Alsace Lieu-dit élargi ', '', $item); }); ?>
-                                    <?php if(count($aires)): ?><p style="cursor: help; margin: 0; text-decoration: underline dotted;" title="Cette parcelle est sur les aires des lieux-dit élargis : <?php echo implode(", ", $aires) ?>" class="small text-muted">Aires : <?php echo implode(", ", $aires) ?></p><?php endif; ?><?php endif; ?></td>
+                                    <?php if(count($aires)): ?><p style="margin: 0;" class="small text-muted"><span style="cursor: help; text-decoration: underline dotted;" title="Cette parcelle est sur les aires : <?php echo implode(", ", $aires) ?>">Aires</span> : <?php echo implode(", ", $aires) ?></p><?php endif; ?><?php endif; ?></td>
                                     <td><?php echo $parcelle->getCommune(); ?></td>
                                     <td class="text-right"><?php echo $parcelle->getSection(); ?> <?php echo $parcelle->getNumeroParcelle(); ?></td>
                                     <?php if(!is_object($appellationNode) || $appellationNode->getConfig()->hasLieuEditable()):  ?>
