@@ -149,6 +149,34 @@ if (array_parcelles.length) {
     layers[parcelles_name].addTo(map);
 }
 
+// const allParcellesLayersGroup = L.layerGroup();
+//
+// for(name in layers) {
+//     layers[name].addTo(allParcellesLayersGroup);
+// }
+//
+// layers[parcelles_name].addTo(allParcellesLayersGroup);
+//
+//
+// const selectAllLayers = {
+//   "Tout": allParcellesLayersGroup
+// };
+//
+// const controlAllLayers = L.control.layers({}, selectAllLayers, { position: 'bottomright' }).addTo(map);
+//
+// L.Control.Layers.include({
+//   addAllOverlays: function () {
+//     for (const i in this._layers) {
+//       if (this._layers[i].overlay) {
+//         if (!this._map.hasLayer(this._layers[i].layer)) {
+//           console.log(parcellesCount);
+//           this._map.addLayer(this._layers[i].layer)
+//         }
+//       }
+//     }
+//   },
+// })
+
 L.control.layers({}, layers, {position: 'bottomleft'}).addTo(map);
 map.addEventListener('overlayadd', function(e) {
     for(name in layers) {
@@ -157,6 +185,8 @@ map.addEventListener('overlayadd', function(e) {
     if (array_parcelles.length) {
         layers[parcelles_name].bringToFront();
     }
+
+  // controlAllLayers.addAllOverlays();
 });
 
 zoomOnMap();
