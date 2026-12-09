@@ -119,7 +119,7 @@ function onEachFeature(feature, layer) {
             );
 }
 var layers = [];
-parcelles_name = '<span style="background-color: white; border: 2px solid red; width: 25px; display:inline-block;"> &nbsp; </span> Parcelles'
+parcelles_name = ' <span style="background-color: white; border: 2px solid red; width: 25px; display:inline-block;"> &nbsp; </span> Parcelles'
 array_parcelles = [];
 if (parcelles) {
     array_parcelles = parseString(parcelles);
@@ -140,7 +140,7 @@ for(i in sections) {
 }
 
 for(i in aires) {
-  name = '<span style="background-color: '+aires[i]['color']+'; width: 25px; display:inline-block;"> &nbsp; </span> ' + aires[i]['name'];
+  name = ' <span style="background-color: '+aires[i]['color']+'; width: 25px; display:inline-block;"> &nbsp; </span> ' + aires[i]['name'];
   layers[name] = L.geoJSON(parseString(aires[i]['geojson']), { style: styleDelimitation(aires[i]['color'], 0.5) });
   layers[name].addTo(map);
 };
@@ -149,7 +149,40 @@ if (array_parcelles.length) {
     layers[parcelles_name].addTo(map);
 }
 
-L.control.layers({}, layers, {position: 'bottomleft'}).addTo(map);
+let baseTree = {
+    label: ' <strong>Toutes les aires</strong>',
+    selectAllCheckbox: 'Tout cocher / décocher',
+    children: [
+    ]
+};
+for(name in layers) {
+  let layer = layers[name];
+  baseTree.children.push({label: name, layer: layer })
+}
+let ctl = L.control.layers.tree({}, baseTree, {position: 'bottomleft', closedSymbol: '', openedSymbol: ''}).addTo(map);
+
+ctl.getContainer().addEventListener('click', function(e) {
+    var header = e.target.closest('.leaflet-layerstree-header');
+
+    // Ignore si on clique directement sur la case à cocher
+    if (header && e.target.tagName !== 'INPUT') {
+        var node = header.closest('.leaflet-layerstree-node') || header;
+        var nextEl = node.nextElementSibling;
+
+        // Vérifie si l'élément juste après dans le DOM est le conteneur des enfants
+        var isFolder = nextEl && nextEl.classList.contains('leaflet-layerstree-children');
+
+        if (isFolder) {
+            var checkbox = header.querySelector('input[type="checkbox"]');
+            if (checkbox) {
+                e.stopPropagation(); // Bloque le pliage de la catégorie
+                e.preventDefault();  // Évite un double déclenchement
+                checkbox.click();    // Coche/décoche la case de la catégorie
+            }
+        }
+    }
+}, true);
+
 map.addEventListener('overlayadd', function(e) {
     for(name in layers) {
         layers[name].bringToFront();
