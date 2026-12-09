@@ -348,13 +348,13 @@ function filterMap() {
     let filters = $('#hamzastyle').val();
     let terms = filters.split(",");
     if(!terms.length) {
-      layers['Parcelles'].eachLayer(function(layer) {
+      layers[parcelles_name].eachLayer(function(layer) {
         layer._path.style.display = 'block';
       })
       return;
     }
 
-    layers['Parcelles'].eachLayer(function(layer) {
+    layers[parcelles_name].eachLayer(function(layer) {
       layer._path.style.display = 'none';
     });
 
