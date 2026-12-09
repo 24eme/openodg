@@ -27,7 +27,6 @@
 <script type="text/javascript">
 document.addEventListener("DOMContentLoaded", function () {
     $('#popupParcellaireMap').on('shown.bs.modal', function () {
-        console.log(map)
       map.invalidateSize();
       zoomOnMap();
     });
