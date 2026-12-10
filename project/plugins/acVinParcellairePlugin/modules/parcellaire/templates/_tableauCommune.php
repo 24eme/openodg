@@ -125,7 +125,7 @@
                                         <span class="text-danger">Aucune aire<span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="" style="text-align: center;"><?php echo $compagne; ?></td>
+                                    <td class="" style="text-align: center;"><?php echo $campagne_plantation; ?></td>
                                     <td class="" style="text-align: right;"><?php echoSuperficie($detail->superficie); ?>
                                     </td>
                                     <td class="<?php echo $classecart; ?>" style="text-align: center;" ><?php echo $ecart_pieds; ?> / <?php echo $ecart_rang; ?></td>

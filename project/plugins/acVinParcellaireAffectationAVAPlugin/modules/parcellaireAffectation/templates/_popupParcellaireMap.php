@@ -25,10 +25,15 @@
 </div>
 
 <script type="text/javascript">
+var parcelleToShow = null;
 document.addEventListener("DOMContentLoaded", function () {
     $('#popupParcellaireMap').on('shown.bs.modal', function () {
       map.invalidateSize();
       zoomOnMap();
+      if(parcelleToShow) {
+        showParcelle(parcelleToShow)
+        parcelleToShow = null;
+      }
     });
   })
 </script>
