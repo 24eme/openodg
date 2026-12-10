@@ -311,7 +311,9 @@ function showParcelle(id){
     }
 
     zoomToParcelle(layer);
-    document.getElementById("jump").scrollIntoView();
+    if(document.getElementById("jump")) {
+      document.getElementById("jump").scrollIntoView();
+    }
 }
 
 function showGeoPortail(id) {
