@@ -82,7 +82,7 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                                 <th class="col-xs-1 text-center">Section / Numéro</th>
                                 <?php if(!is_object($appellationNode) || $appellationNode->getConfig()->hasLieuEditable()):  ?>
                                 <th class="col-xs-2 text-center">Lieu-dit revendiqué
-                                    <?php if(is_object($appellationNode) && strpos($appellationNode->getHash(), 'CREMANT') === null): ?>
+                                    <?php  if(is_object($appellationNode) && strpos($appellationNode->getHash(), 'LIEUDIT')): ?>
                                     <p class="small text-muted" style="margin:0;">Lieu-dit cadastral</p>
                                     <?php endif; ?>
                                 </th>
@@ -114,9 +114,14 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                                             <span class="slider-xl round"></span>
                                         </label>
                                     </td>
-									<td><?php echo $parcelle->getAppellationLibelle((isset($form['produits'][$parcelle->getHashForKey()]['vtsgn']))); ?></td>
+									<td><?php echo $parcelle->getAppellationLibelle((isset($form['produits'][$parcelle->getHashForKey()]['vtsgn']))); ?>
+                                    <?php if(is_object($appellationNode) && strpos($appellationNode->getHash(), 'LIEUDIT') !== false): ?>
+                                    <?php $aires = $parcelle->getParcelleParcellaire() ? array_keys($parcelle->getParcelleParcellaire()->getIsInAires()->getRawValue()) : [] ?>
+                                    <?php $aires = array_filter($aires, function($value) { return strpos($value, 'Alsace Lieu-dit élargi') === 0; }); ?>
+                                    <?php array_walk($aires, function(&$item) { $item = str_replace('Alsace Lieu-dit élargi ', '', $item); }); ?>
+                                    <?php if(count($aires)): ?><p style="margin: 0;" class="small text-muted"><span style="cursor: help; text-decoration: underline dotted;" title="Cette parcelle est sur les aires : <?php echo implode(", ", $aires) ?>">Aires</span> : <?php echo implode(", ", $aires) ?></p><?php endif; ?><?php endif; ?></td>
                                     <td><?php echo $parcelle->getCommune(); ?></td>
-                                    <td class="text-right"><?php echo $parcelle->getSection(); ?> <?php echo $parcelle->getNumeroParcelle(); ?></td>
+                                    <td class="text-right" style="position: relative;"><?php echo $parcelle->getSection(); ?> <?php echo $parcelle->getNumeroParcelle(); ?> <a href="" onclick="parcelleToShow='<?php echo $parcelle->idu ?>'; document.getElementById('voir_la_carte').click(); return false;" class="btn btn-link" style="position:absolute; left: -8px; top: 10px; opacity: 0.7;" title="Voir sur la carte"><small><i class="glyphicon glyphicon-map-marker"></i></small></a></td>
                                     <?php if(!is_object($appellationNode) || $appellationNode->getConfig()->hasLieuEditable()):  ?>
                                         <td>
                                             <?php echo $parcelle->getLieuLibelle() ? $parcelle->getLieuLibelle() : '<p style="margin:0;"> - </p>'; ?>
@@ -126,7 +131,7 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                                         </td>
                                     <?php endif; ?>
                                     <td><?php echo $parcelle->getCepageLibelle(); ?></td>
-                                    <td class="edit text-right" style="position: relative;">
+                                    <td class="text-right" style="position: relative;">
                                         <?php echoFloatFr($parcelle->getSuperficie(ParcellaireClient::PARCELLAIRE_SUPERFICIE_UNIT_ARE), 2) ?> <small class="text-muted">ares</small>
                                         <span style="position: absolute; right: -20px;">
                                         <?php if (!$isVtSgn || $parcelle->isFromAppellation(ParcellaireAffectationClient::APPELLATION_ALSACEBLANC)): ?>
@@ -157,7 +162,7 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
         </div>
     </div>
     <div class="row row-margin row-button">
-        <div class="col-xs-6">
+        <div class="col-xs-4">
             <?php if ($isVtSgn) : ?>
                 <a href="<?php echo url_for('parcellaire_parcelles', array('id' => $parcellaire->_id, 'appellation' => "GRDCRU")); ?>" class="btn btn-primary btn-lg btn-upper btn-primary-step"><span class="eleganticon arrow_carrot-left"></span>&nbsp;&nbsp;Précédent</a>
             <?php elseif ($appellationNode->getPreviousAppellationKey()) : ?>
@@ -166,7 +171,12 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
                 <a href="<?php echo url_for("parcellaire_exploitation", $parcellaire) ?>" class="btn btn-primary btn-lg btn-upper"><span class="eleganticon arrow_carrot-left"></span>&nbsp;&nbsp;Précédent</a>
             <?php endif; ?>
         </div>
-        <div class="col-xs-6 text-right">
+        <div class="col-xs-4 text-center">
+            <button id="voir_la_carte" class="btn btn-warning btn-lg" data-toggle="modal" data-target="#popupParcellaireMap" title="Votre parcellaire" type="button"><span style="display:flex; flex-direction:row; gap:7px;"><svg xmlns="http://www.w3.org/2000/svg" style="align-self:center;" width="16" height="16" fill="currentColor" class="bi bi-map" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
+            </svg>Voir la carte de votre parcellaire</span></button>
+        </div>
+        <div class="col-xs-4 text-right">
             <?php if ($parcellaire->exist('etape') && $parcellaire->etape == ParcellaireAffectationEtapes::ETAPE_VALIDATION): ?>
                 <button id="btn-validation" type="submit" class="btn btn-default btn-lg btn-upper"><span class="glyphicon glyphicon-check"></span>&nbsp;&nbsp;Retourner <small>à la validation</small></button>
             <?php elseif (!$isVtSgn && $appellationNode->getNextAppellationKey()): ?>
@@ -179,3 +189,5 @@ $isVtSgn = is_string($appellationNode) && ($appellationNode == ParcellaireAffect
 </form>
 
 <?php include_partial('parcellaireAffectation/popupAjoutForm', array('url' => url_for('parcellaire_parcelle_ajout', array('id' => $parcellaire->_id, 'appellation' => $appellation)), 'form' => $ajoutForm, 'appellation' => $appellation)); ?>
+
+<?php include_partial('parcellaireAffectation/popupParcellaireMap', array('parcellaire' => $parcellaire)); ?>

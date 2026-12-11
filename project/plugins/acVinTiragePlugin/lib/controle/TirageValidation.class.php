@@ -22,6 +22,7 @@ class TirageValidation extends DocumentValidation {
         $this->addControle(self::TYPE_ENGAGEMENT, TirageDocuments::AUTORISATION_PARTAGE_CIVA, 'J\'accepte que mes données soient transmises au CIVA à des fins statistiques');
         // $this->addControle(self::TYPE_ENGAGEMENT, TirageDocuments::DOC_ACHETEUR, "Joindre une copie de votre Certificat de Fabrication visé par les douanes ou une copie de la DRM visé par les Douanes");
         $this->addControle(self::TYPE_WARNING, 'famille_elaborateur', "Vous n’êtes pas identifié(e) en tant qu’élaborateur");
+        $this->addControle(self::TYPE_WARNING, 'date_tirage_debut', "La date de début de tirage est ultérieure à aujourd'hui");
     }
 
     public function controle() {
@@ -78,6 +79,12 @@ class TirageValidation extends DocumentValidation {
 
         if ($this->document->date_mise_en_bouteille_fin < $this->document->date_mise_en_bouteille_debut) {
             $this->addPoint(self::TYPE_ERROR, 'date_mise_en_bouteille_fin', '', $this->generateUrl('tirage_lots', $this->document));
+        }
+
+        $dateToday = new \DateTime();
+
+        if($this->document->date_mise_en_bouteille_debut > $dateToday->format("Y-m-d"))  {
+            $this->addPoint(self::TYPE_WARNING, 'date_tirage_debut', '', $this->generateUrl('tirage_lots', $this->document));
         }
     }
 

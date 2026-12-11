@@ -241,10 +241,8 @@ abstract class DouaneProduction extends Fichier implements InterfaceMouvementFac
 
         $this->generateDonnees();
 
-        foreach([ChgtDenomClient::CHANGEMENT_TYPE_DR_DECLASSEMENT, ChgtDenomClient::CHANGEMENT_TYPE_DR_CHGT_SEGMENT] as $t) {
-            foreach (ChgtDenomClient::getInstance()->getChgtDenomProduction($this->identifiant, $this->campagne)[$t] as $chgt) {
-                $chgt->addDonneesForProduction($this);
-            }
+        foreach (ChgtDenomClient::getInstance()->getChgtDenomProduction($this->identifiant, $this->campagne) as $chgt) {
+            $chgt->addDonneesForProduction($this);
         }
 
         $habilitation = HabilitationClient::getInstance()->findPreviousByIdentifiantAndDate($this->identifiant, $this->date_depot);
@@ -254,7 +252,7 @@ abstract class DouaneProduction extends Fichier implements InterfaceMouvementFac
         $colonneid = 0;
         $drev = DRevClient::getInstance()->retrieveRelatedDrev($this->identifiant, $this->getCampagne());
         foreach($this->donnees as $i => $donnee) {
-            if($habilitation && $habilitation->isHabiliteExterieur($donnee->produit, HabilitationClient::ACTIVITE_VINIFICATEUR)) {
+            if($habilitation && $habilitation->isHabiliteExterieur($donnee->produit, HabilitationClient::ACTIVITE_VINIFICATEUR, $this->date_depot)) {
                 continue;
             }
             $d = (object) $donnee->toArray();
