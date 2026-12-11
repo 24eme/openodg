@@ -4,6 +4,7 @@
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 <h2 class="modal-title" id="myModalLabel">Parcellaire au <?php echo Date::francizeDate($parcellaire->getParcellaire()->date); ?> <small class="text-muted"><?= $parcellaire->getParcellaire()->source ?></small></h2>
+                <h3>Cette carte ne représente pas la sélection de l'affectation parcellaire</h3>
             </div>
             <div class="modal-body">
                 <?php if ($parcellaire->getParcellaire() && $parcellaire->getParcellaire()->hasParcelles()): ?>
