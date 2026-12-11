@@ -92,7 +92,7 @@ class DRevCepageDetail extends BaseDRevCepageDetail {
     public function isCleanable() {
         $this->updateTotal();
 
-        return !$this->volume_revendique_total && !$this->superficie_revendique_total && !$this->exist('vci');
+	return !$this->volume_revendique_total && !$this->superficie_revendique_total && !$this->exist('vci') && !preg_match("/cepage_RB/", $this->getHash());
     }
 
     public function cleanNode() {
