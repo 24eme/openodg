@@ -1,6 +1,6 @@
 <?php
 
-class ParcellaireIrrigueConfiguration extends DeclarationConfiguration {
+class ParcellaireIrrigueConfiguration extends ParcellaireAffectationConfiguration {
 
     private static $_instance = null;
 
@@ -9,11 +9,6 @@ class ParcellaireIrrigueConfiguration extends DeclarationConfiguration {
             self::$_instance = new ParcellaireIrrigueConfiguration();
         }
         return self::$_instance;
-    }
-
-    public function getCampagneDebutMois() {
-
-        return ParcellaireAffectationConfiguration::getInstance()->getCampagneDebutMois();
     }
 
     public function getModuleName() {
