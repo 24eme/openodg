@@ -50,7 +50,7 @@ class importOperateursHabilitationsInnovNewTask extends sfBaseTask
         "26" => "Vicomté d’Aumelas",
         "27" => "MC Cap d'Agde",
         "28" => "MC Cité d'Aniane",
-        "29" => "MC Vallée Dorée"
+        "29" => "MC Vallée Dorée",
         '30' => 'certifications/IGP/genres/TRANQ/appellations/GRD',//'Gard',
         '31' => 'AOC Duché d’Uzès',
         '32' => 'certifications/IGP/genres/TRANQ/appellations/CVN',//'Cévennes',
