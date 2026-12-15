@@ -652,4 +652,17 @@ class Controle extends BaseControle implements InterfacePieceDocument
             }
         }
     }
+
+    public function getPoolProduit($node = null)
+    {
+        $datas = [];
+        if ($this->type_produit) {
+            $pool = ControleConfiguration::getInstance()->getPoolProduits();
+            if ($pool && !empty($pool[$this->type_produit])) {
+                $datas = $pool[$this->type_produit];
+            }
+        }
+        if ($node && empty($datas[$node])) return null;
+        return ($node)? $datas[$node] : $datas;
+    }
 }
