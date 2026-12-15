@@ -54,6 +54,16 @@ class ControleClient extends acCouchdbClient
         return $controle;
     }
 
+    public function getPostfixId($identifiant, $date)
+    {
+        $date = str_replace('-','',$date);
+        $r = $this
+            ->startkey(sprintf(self::TYPE_COUCHDB."-%s-%s", $identifiant, $date))
+            ->endkey(sprintf(self::TYPE_COUCHDB."-%s-%s", $identifiant, "$date\u9999"))
+            ->execute(acCouchdbClient::HYDRATE_JSON);
+        return sprintf('%02d', count($r) + 1);
+    }
+
     public function findAllByIdentifiant($identifiant, $limit = null, $hydrate = acCouchdbClient::HYDRATE_DOCUMENT)
     {
         if (!$identifiant) {

@@ -32,7 +32,7 @@ class Controle extends BaseControle implements InterfacePieceDocument
         }
         $this->date = $date;
         $this->campagne = ConfigurationClient::getInstance()->buildCampagne($date);
-        $this->set('_id', ControleClient::TYPE_COUCHDB."-".$identifiant."-".str_replace('-', '', $date));
+        $this->set('_id', ControleClient::TYPE_COUCHDB."-".$identifiant."-".str_replace('-', '', $date).ControleClient::getInstance()->getPostfixId($identifiant,$date));
         $this->initDocuments();
         $this->storeDeclarant();
         $this->initPotentielProductionProduits();
