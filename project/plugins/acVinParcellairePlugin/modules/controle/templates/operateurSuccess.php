@@ -1,6 +1,6 @@
 <ol class="breadcrumb">
   <li><a href="<?php echo url_for('controle_index'); ?>">Contrôles</a></li>
-  <li><a href="<?php echo url_for('controle_operateur', $etablissement); ?>"><?php echo $etablissement->raison_sociale; ?> (<?php echo $etablissement->identifiant ?> - <?php echo $controle->declarant->cvi ?>)</a></li>
+  <li><a href="<?php echo url_for('controle_operateur', $etablissement); ?>"><?php echo $etablissement->raison_sociale; ?> (<?php echo $etablissement->identifiant ?> - <?php echo $etablissement->cvi ?>)</a></li>
 </ol>
 
 <?php include_partial('etablissement/formChoice', array('form' => $form, 'action' => url_for('controle_etablissement_selection'), 'noautofocus' => true)); ?>
