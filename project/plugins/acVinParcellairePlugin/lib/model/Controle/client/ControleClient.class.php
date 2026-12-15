@@ -15,6 +15,7 @@ class ControleClient extends acCouchdbClient
     const CONTROLE_TYPE_SUIVI = "Suivi de manquements";
     const CONTROLE_TYPE_DOCUMENTAIRE = "Documentaire";
     const CONTROLE_TYPE_CONDITIONS = "Conditions de production";
+    const CONTROLE_TYPE_AUDIT_CAVE = "Audit de cave";
 
     const CONTROLE_CLOTURE_LEVER = 'LEVER';
     const CONTROLE_CLOTURE_OC = 'OC';
@@ -25,13 +26,7 @@ class ControleClient extends acCouchdbClient
     }
 
     public function getTypes() {
-        return [ControleClient::CONTROLE_TYPE_CONDITIONS, ControleClient::CONTROLE_TYPE_SUIVI, ControleClient::CONTROLE_TYPE_DOCUMENTAIRE, ControleClient::CONTROLE_TYPE_HABILITATION];
-    }
-
-    public function findByArgs($identifiant, $date)
-    {
-        $id = self::TYPE_COUCHDB . '-' . $identifiant . '-' . $date;
-        return $this->find($id);
+        return [ControleClient::CONTROLE_TYPE_CONDITIONS, ControleClient::CONTROLE_TYPE_SUIVI, ControleClient::CONTROLE_TYPE_DOCUMENTAIRE, ControleClient::CONTROLE_TYPE_HABILITATION, ControleClient::CONTROLE_TYPE_AUDIT_CAVE];
     }
 
     public function find($id, $hydrate = self::HYDRATE_DOCUMENT, $force_return_ls = false)
