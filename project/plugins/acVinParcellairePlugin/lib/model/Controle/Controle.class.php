@@ -54,14 +54,6 @@ class Controle extends BaseControle implements InterfacePieceDocument
         $this->liaisons_operateurs = $this->getLiaisonsCooperative();
     }
 
-    public function getTypeTournee() {
-        $t = $this->_get('type_tournee');
-        if (!$t) {
-            return ControleClient::CONTROLE_TYPE_SUIVI;
-        }
-        return $t;
-    }
-
     public function getLiaisonsCooperative() {
         $e = EtablissementClient::getInstance()->findByCvi($this->declarant->cvi);
         if (!$e) {
