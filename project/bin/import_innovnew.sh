@@ -36,3 +36,6 @@ do
     curl -s -X POST -d @data/configuration/$ODG/$jsonFile -H "content-type: application/json" http://$COUCHHOST:$COUCHPORT/$COUCHBASE
 done
 
+echo "Import des opérateurs et habilitations"
+php symfony import:operateur-habilitation-innovnew $SYMFONYTASKOPTIONS "import/igp/imports/"$ODG"/" $(echo $ODG | tr '[:lower:]' '[:upper:]')
+
