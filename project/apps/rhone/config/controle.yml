@@ -1,8 +1,14 @@
 all:
   configuration:
     controle:
-      produit_filter: "/CDR/"
-      points_de_controle:
+      pool_produits:
+        CDR:
+          produit_hashes:
+            - "/CDR/"
+          libelle: "Côtes du Rhône"
+          points_de_controle:
+            - "points_de_controle_AOC"
+      points_de_controle_AOC:
         pratiques_culturales_desherbage:
           libelle: Pratiques culturales - Le désherbage
           constats:
