@@ -95,22 +95,10 @@ class controleActions extends sfActions
         if (!$this->parcellaire) {
             throw new sfException($this->etablissement->identifiant." n'a pas de pas de parcellaire");
         }
-        $this->controle = ControleClient::getInstance()->findOrCreate($this->etablissement->identifiant);
-        $type = $request->getParameter('type');
-        if (in_array($type, ControleClient::getInstance()->getTypes())) {
-            $this->controle->type_tournee = $type;
-        }else{
-            $this->controle->type_tournee = ControleClient::CONTROLE_TYPE_CONDITIONS;
-        }
+        $this->controle = ControleClient::getInstance()->newControle($this->etablissement->identifiant);
         $this->controle->save();
-
-        return $this->redirect('controle_operateur', $this->etablissement);
+        return $this->redirect('controle_set_infos', $this->controle);
     }
-
-
-
-
-
 
     private function getDataControlesByDateTourneeAndAgentAndSetControle($dateTournee, $agentIdentifiant)
     {
@@ -165,16 +153,17 @@ class controleActions extends sfActions
         return $this->redirect('controle_index');
     }
 
-    public function executeSetDateTournee(sfWebRequest $request)
+    public function executeSetInfos(sfWebRequest $request)
     {
         $this->controle = $this->getRoute()->getControle();
         $this->agents = ControleClient::getAllAgents();
-        if (!$request->getParameter('date_tournee')) {
+        if (!$request->getParameter('type_tournee')) {
             return sfView::SUCCESS;
         }
         $this->controle->date_tournee = $request->getParameter('date_tournee');
         $this->controle->type_tournee = $request->getParameter('type_tournee');
         $this->controle->agent_identifiant = $request->getParameter('agent_identifiant');
+        $this->controle->type_produit = $request->getParameter('type_produit');
         $this->controle->save();
         return $this->redirect('controle_operateur', $this->controle->getEtablissementObject());
     }

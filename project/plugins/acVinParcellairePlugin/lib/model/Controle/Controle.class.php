@@ -32,7 +32,7 @@ class Controle extends BaseControle implements InterfacePieceDocument
         }
         $this->date = $date;
         $this->campagne = ConfigurationClient::getInstance()->buildCampagne($date);
-        $this->set('_id', ControleClient::TYPE_COUCHDB."-".$identifiant."-".str_replace('-', '', $date));
+        $this->set('_id', ControleClient::TYPE_COUCHDB."-".$identifiant."-".str_replace('-', '', $date).ControleClient::getInstance()->getPostfixId($identifiant,$date));
         $this->initDocuments();
         $this->storeDeclarant();
         $this->initPotentielProductionProduits();
@@ -52,14 +52,6 @@ class Controle extends BaseControle implements InterfacePieceDocument
             $this->document->secteur = $etablissement->secteur;
         }
         $this->liaisons_operateurs = $this->getLiaisonsCooperative();
-    }
-
-    public function getTypeTournee() {
-        $t = $this->_get('type_tournee');
-        if (!$t) {
-            return ControleClient::CONTROLE_TYPE_SUIVI;
-        }
-        return $t;
     }
 
     public function getLiaisonsCooperative() {
@@ -659,5 +651,18 @@ class Controle extends BaseControle implements InterfacePieceDocument
                 $parcelle->updateNoeudControle();
             }
         }
+    }
+
+    public function getPoolProduit($node = null)
+    {
+        $datas = [];
+        if ($this->type_produit) {
+            $pool = ControleConfiguration::getInstance()->getPoolProduits();
+            if ($pool && !empty($pool[$this->type_produit])) {
+                $datas = $pool[$this->type_produit];
+            }
+        }
+        if ($node && empty($datas[$node])) return null;
+        return ($node)? $datas[$node] : $datas;
     }
 }

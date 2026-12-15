@@ -154,17 +154,15 @@ class ControleConfiguration extends DeclarationConfiguration {
         return $this->getConstat($numRtm)['documentaire'];
     }
 
-    public function hasProduitFilter() {
-        return isset($this->configuration['produit_filter']) && ($this->configuration['produit_filter']);
-    }
-
-    public function getProduitFilter() {
-        return $this->configuration['produit_filter'];
-    }
-
     public function getMesureOdgFromConstatId($numRtm)
     {
         return $this->getConstat($numRtm)['mesure_odg'];
+    }
+
+    public function getPoolProduits()
+    {
+        if (empty($this->configuration['pool_produits'])) return [];
+        return $this->configuration['pool_produits'];
     }
 
 }

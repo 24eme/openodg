@@ -188,9 +188,9 @@ controle_saveinlocalstorage:
     model:    Controle
     type:     object
 
-controle_set_date_tournee:
-  url: /controle/:id/setdate
-  param: { module: controle, action: setDateTournee }
+controle_set_infos:
+  url: /controle/:id/setinfos
+  param: { module: controle, action: setInfos }
   class: ControleRoute
   options:
     model:    Controle

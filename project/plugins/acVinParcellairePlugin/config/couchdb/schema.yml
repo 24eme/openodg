@@ -156,6 +156,7 @@ Controle:
       date_tournee: { }
       heure_tournee: { }
       type_tournee: { }
+      type_produit: { }
       agent_identifiant: { }
       identifiant: { }
       campagne: { }
