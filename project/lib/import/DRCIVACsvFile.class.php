@@ -29,6 +29,8 @@ class DRCIVACsvFile extends CIVACsvFile
             $hashProduit = preg_replace("/(mentionVT|mentionSGN)/", "mention", $hashProduit);
             $hashProduit = preg_replace('|/recolte.|', '/declaration/', $hashProduit);
             $hashProduit = preg_replace("|/detail/.+$|", "", $hashProduit);
+            $hashProduit = preg_replace("|/cepage_RBBL|", "/cepage_RB", $hashProduit);
+            $hashProduit = preg_replace("|/cepage_RBRS|", "/cepage_RB", $hashProduit);
         }
         return $hashProduit;
     }

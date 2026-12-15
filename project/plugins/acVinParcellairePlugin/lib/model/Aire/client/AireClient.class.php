@@ -137,6 +137,7 @@ class AireClient extends acCouchdbClient {
             $pseudo_aires[$id]->denomination_identifiant = $id;
             $pseudo_aires[$id]->setPseudoGeojsons($o['json']);
         }
+        ksort($pseudo_aires);
         return $pseudo_aires;
     }
 

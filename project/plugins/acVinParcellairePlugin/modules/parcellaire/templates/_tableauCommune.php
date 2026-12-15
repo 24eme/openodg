@@ -75,10 +75,20 @@
                             if ($is_jeunes_vignes) {
                                 $cepage .= ' - jeunes vignes';
                             }
-                            $aires_search = array_keys($detail->getIsInAires()->getRawValue());
-                            array_walk($aires_search, function(&$item, $key) { $item = 'Aire '.$item;});
+                            $aires_search = $detail->getIsInAires()->getRawValue();
+                            array_walk($aires_search, function(&$item, $key) {
+                                if($item == AireClient::PARCELLAIRE_AIRE_HORSDELAIRE) {
+                                   $item = 'Aire '.$key." (hors de l'aire)";
+                                } elseif($item == AireClient::PARCELLAIRE_AIRE_PARTIELLEMENT) {
+                                   $item = 'Aire '.$key." (partiellement)";
+                               } elseif($item == AireClient::PARCELLAIRE_AIRE_EN_ERREUR) {
+                                  $item = 'Aire en erreur interne';
+                               } else {
+                                  $item = 'Aire '.$key;
+                                }
+                            });
                             ?>
-                            <tr data-words='<?php echo json_encode(array_merge(array('Lieut-dit '.strtoupper($lieu), "N° ".strtoupper($section.$num_parcelle),"Année ".$campagne_plantation, "Cépage ". strtoupper($cepage), 'Écart '.$ecart_pieds.'x'.$ecart_rang), $aires_search), JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>' class="<?php echo $classline ?> hamzastyle-item">
+                            <tr data-words='<?php echo json_encode(array_merge(array('Lieu-dit '.strtoupper($lieu), "N° ".strtoupper($section.$num_parcelle),"Année ".$campagne_plantation, "Cépage ". strtoupper($cepage), 'Écart '.$ecart_pieds.'x'.$ecart_rang), array_values($aires_search)), JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>' class="<?php echo $classline ?> hamzastyle-item">
                                 <?php $list_idu[]=$detail->idu; $list_communes[$detail["code_commune"]] = $detail["code_commune"]; ?>
                                 <td><?php echo $lieu; ?></td>
                                 <td class="" style="text-align: center;">
@@ -115,7 +125,7 @@
                                         <span class="text-danger">Aucune aire<span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="" style="text-align: center;"><?php echo $compagne; ?></td>
+                                    <td class="" style="text-align: center;"><?php echo $campagne_plantation; ?></td>
                                     <td class="" style="text-align: right;"><?php echoSuperficie($detail->superficie); ?>
                                     </td>
                                     <td class="<?php echo $classecart; ?>" style="text-align: center;" ><?php echo $ecart_pieds; ?> / <?php echo $ecart_rang; ?></td>

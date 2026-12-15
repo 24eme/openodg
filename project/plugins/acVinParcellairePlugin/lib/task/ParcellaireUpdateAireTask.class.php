@@ -56,7 +56,7 @@ EOF;
                     $aire->save();
                     echo "DEBUG: ".$aire->denomination_libelle." (".$aire->denomination_identifiant.") for ".$aire->commune_libelle." (".$aire->commune_identifiant.") imported\n";
                 }catch(Exception $e) {
-                    echo "Error: unable to import delimitation $d for commune $c because ".$e->getMessage()."\n";
+                    echo "Error: unable to import delimitation $d for commune $insee because ".$e->getMessage()."\n";
                 }
             }
         }

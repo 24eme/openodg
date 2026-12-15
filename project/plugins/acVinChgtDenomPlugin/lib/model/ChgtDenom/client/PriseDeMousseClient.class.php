@@ -94,7 +94,7 @@ class PriseDeMousseClient extends ChgtDenomClient {
         return $pdm;
     }
 
-    public function getChgtDenomProduction($identifiant, $campagne)
+    public function getChgtDenomProduction($identifiant, $campagne, $type = null)
     {
         throw new sfException('fonction non compatible prise de mousse');
     }
