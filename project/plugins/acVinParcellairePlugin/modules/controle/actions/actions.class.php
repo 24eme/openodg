@@ -103,8 +103,7 @@ class controleActions extends sfActions
             $this->controle->type_tournee = ControleClient::CONTROLE_TYPE_CONDITIONS;
         }
         $this->controle->save();
-
-        return $this->redirect('controle_operateur', $this->etablissement);
+        return $this->redirect('controle_set_infos', $this->controle);
     }
 
 
@@ -165,7 +164,7 @@ class controleActions extends sfActions
         return $this->redirect('controle_index');
     }
 
-    public function executeSetDateTournee(sfWebRequest $request)
+    public function executeSetInfos(sfWebRequest $request)
     {
         $this->controle = $this->getRoute()->getControle();
         $this->agents = ControleClient::getAllAgents();
