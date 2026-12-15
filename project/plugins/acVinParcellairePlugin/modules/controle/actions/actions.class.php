@@ -95,21 +95,10 @@ class controleActions extends sfActions
         if (!$this->parcellaire) {
             throw new sfException($this->etablissement->identifiant." n'a pas de pas de parcellaire");
         }
-        $this->controle = ControleClient::getInstance()->findOrCreate($this->etablissement->identifiant);
-        $type = $request->getParameter('type');
-        if (in_array($type, ControleClient::getInstance()->getTypes())) {
-            $this->controle->type_tournee = $type;
-        }else{
-            $this->controle->type_tournee = ControleClient::CONTROLE_TYPE_CONDITIONS;
-        }
+        $this->controle = ControleClient::getInstance()->newControle($this->etablissement->identifiant);
         $this->controle->save();
         return $this->redirect('controle_set_infos', $this->controle);
     }
-
-
-
-
-
 
     private function getDataControlesByDateTourneeAndAgentAndSetControle($dateTournee, $agentIdentifiant)
     {

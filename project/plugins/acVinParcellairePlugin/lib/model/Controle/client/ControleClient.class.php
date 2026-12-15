@@ -39,7 +39,7 @@ class ControleClient extends acCouchdbClient
         return $doc;
     }
 
-    public function findOrCreate($identifiant, $date = null, $type = self::TYPE_COUCHDB)
+    public function newControle($identifiant, $date = null, $type = self::TYPE_COUCHDB)
     {
         if (!$date) {
             $date = date('Y-m-d');
