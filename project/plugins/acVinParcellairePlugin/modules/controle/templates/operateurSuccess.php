@@ -86,15 +86,7 @@
 <hr/>
 <div class="row">
     <div class="dropdown center-block" style="width: 250px;">
-      <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-        Enregistrer un nouveau controle
-        <span class="caret"></span>
-      </button>
-      <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
-        <?php foreach(ControleClient::getInstance()->getTypes() as $type): ?>
-        <li><a href="<?php echo url_for('controle_nouveau', $etablissement); ?>?type=<?php echo $type; ?>"><?php echo $type; ?></a></li>
-        <?php endforeach; ?>
-      </ul>
+      <a class="btn btn-default" type="button" href="<?php echo url_for('controle_nouveau', $etablissement); ?>">Enregistrer un nouveau controle</a>
     </div>
 </div>
 </div>

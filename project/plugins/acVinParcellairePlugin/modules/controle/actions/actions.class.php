@@ -157,12 +157,13 @@ class controleActions extends sfActions
     {
         $this->controle = $this->getRoute()->getControle();
         $this->agents = ControleClient::getAllAgents();
-        if (!$request->getParameter('date_tournee')) {
+        if (!$request->getParameter('type_tournee')) {
             return sfView::SUCCESS;
         }
         $this->controle->date_tournee = $request->getParameter('date_tournee');
         $this->controle->type_tournee = $request->getParameter('type_tournee');
         $this->controle->agent_identifiant = $request->getParameter('agent_identifiant');
+        $this->controle->type_produit = $request->getParameter('type_produit');
         $this->controle->save();
         return $this->redirect('controle_operateur', $this->controle->getEtablissementObject());
     }
