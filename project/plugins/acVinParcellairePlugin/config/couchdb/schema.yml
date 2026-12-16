@@ -130,7 +130,25 @@ Parcellaire:
                     definition:
                       fields:
                         '*': { }
-
+      attribute_modifications:
+        type: collection
+        definition:
+          fields:
+            '*':
+              type: collection
+              definition:
+                fields:
+                  '*':
+                    type: collection
+                    definition:
+                      fields:
+                        action: { }
+                        key: { }
+                        value_origin: { }
+                        value_new: { }
+                        pid: { }
+                        executed: { }
+                        date_creation: { }
 
 Aire:
   definition:

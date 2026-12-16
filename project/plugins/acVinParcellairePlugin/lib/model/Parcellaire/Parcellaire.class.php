@@ -168,27 +168,58 @@ class Parcellaire extends BaseParcellaire {
         throw new sfException('pid not found for '.$idu);
     }
 
+    private function modifyAttributes($pid, $attributes) {
+        if (!isset($this->attribute_modifications[$pid])) {
+            return $attributes;
+        }
+        foreach($this->attribute_modifications[$pid] as $date => $action) {
+            $read_key = $action['key'];
+            $action->executed = false;
+            if ($read_key == 'produit' && strpos($action['value_new'], '/') !== false) {
+                $read_key = 'source_produit_libelle';
+            }
+            if ($attributes[$read_key] != $action['value_origin']) {
+                continue;
+            }
+            $attributes[$action['key']] = $action['value_new'];
+            $action->executed = true;
+        }
+        return $attributes;
+    }
+
     public function addParcelle($idu, $source_produit_libelle, $cepage, $campagne_plantation, $commune, $lieu = null, $produit = null, $formatNumeroOrdre = "%02d") {
-        $pid = $this->getNextParcelleId($idu, $cepage, $campagne_plantation, $produit, $formatNumeroOrdre);
+        $attributes = array(
+            'idu' => $idu,
+            'source_produit_libelle' => $source_produit_libelle,
+            'cepage' => $cepage,
+            'campagne_plantation' => $campagne_plantation,
+            'commune' => $commune,
+            'lieu' => $lieu,
+            'produit' => $produit,
+            'formatNumeroOrdre' => $formatNumeroOrdre
+        );
+        $pid = $this->getNextParcelleId($attributes['idu'], $attributes['cepage'], $attributes['campagne_plantation'], $attributes['produit'], $attributes['formatNumeroOrdre']);
         $p = $this->parcelles->add($pid);
-        $p->idu = $idu;
         $p->add('parcelle_id', $pid);
-        $p->cepage = $cepage;
-        $p->campagne_plantation = $campagne_plantation;
-        $p->commune = $commune;
-        $p->source_produit_libelle = $source_produit_libelle;
-        if($lieu){
-            $lieu = preg_replace('/[\n]+/', ' ', $lieu);
-            $lieu = strtoupper($lieu);
-            $lieu = trim($lieu);
-            $p->lieu = $lieu;
+        $attributes = $this->modifyAttributes($pid, $attributes);
+        $p->idu = $attributes['idu'];
+        $p->cepage = $attributes['cepage'];
+        $p->campagne_plantation = $attributes['campagne_plantation'];
+        $p->commune = $attributes['commune'];
+        $p->source_produit_libelle = $attributes['source_produit_libelle'];
+        if(isset($attributes['lieu'])){
+            $attributes['lieu'] = preg_replace('/[\n]+/', ' ', $attributes['lieu']);
+            $attributes['lieu'] = strtoupper($attributes['lieu']);
+            $attributes['lieu'] = trim($attributes['lieu']);
+            $p->lieu = $attributes['lieu'];
         }
         $p->numero_ordre = explode('-', $pid)[1];
-        if (!$produit) {
-            $produit = $this->getConfiguration()->identifyProductByLibelle($source_produit_libelle);
+        if (!isset($attributes['produit']) || !$attributes['produit']) {
+            $attributes['produit'] = $this->getConfiguration()->identifyProductByLibelle($attributes['source_produit_libelle']);
+            print_r(['new produit' => $pid]);
         }
-        if ($produit) {
-            $p->produit_hash = $produit->getHash();
+        if ($attributes['produit']) {
+            $p->produit_hash = $attributes['produit']->getHash();
         }
         ParcellaireClient::parcelleSplitIDU($p);
 
