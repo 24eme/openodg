@@ -169,6 +169,7 @@ class Parcellaire extends BaseParcellaire {
     }
 
     private function modifyAttributes($pid, $attributes) {
+        $attributes['modified'] = false;
         if (!isset($this->attribute_modifications[$pid])) {
             return $attributes;
         }
@@ -196,7 +197,8 @@ class Parcellaire extends BaseParcellaire {
             'commune' => $commune,
             'lieu' => $lieu,
             'produit' => $produit,
-            'formatNumeroOrdre' => $formatNumeroOrdre
+            'formatNumeroOrdre' => $formatNumeroOrdre,
+            'modified' => false
         );
         $pid = $this->getNextParcelleId($attributes['idu'], $attributes['cepage'], $attributes['campagne_plantation'], $attributes['produit'], $attributes['formatNumeroOrdre']);
         $p = $this->parcelles->add($pid);
@@ -220,6 +222,11 @@ class Parcellaire extends BaseParcellaire {
         }
         if ($attributes['produit']) {
             $p->produit_hash = $attributes['produit']->getHash();
+        }
+        if ($attributes['modified']) {
+            $p->add('modified', $attributes['modified']);
+        }else{
+            $p->remove('modified');
         }
         ParcellaireClient::parcelleSplitIDU($p);
 
