@@ -184,8 +184,23 @@ class Parcellaire extends BaseParcellaire {
             }
             $attributes[$action['key']] = $action['value_new'];
             $action->executed = true;
+            $attributes['modified'] = true;
         }
         return $attributes;
+    }
+
+    public function addAttributeModification($parcelle, $key, $new_value) {
+        $this->attribute_modifications->add($parcelle->parcelle_id);
+        $date = date('u');
+        $action = array(
+            'action' => 'modification',
+            'pid' => $parcelle->parcelle_id,
+            'key' => $key,
+            'date_creation' => $date,
+            'value_new' => $new_value,
+            'value_origin' => $parcelle->{$key}
+        );
+        $m = $this->attribute_modifications[$pid]->add($date, $action);
     }
 
     public function addParcelle($idu, $source_produit_libelle, $cepage, $campagne_plantation, $commune, $lieu = null, $produit = null, $formatNumeroOrdre = "%02d") {

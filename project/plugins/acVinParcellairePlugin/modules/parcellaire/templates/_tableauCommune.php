@@ -96,6 +96,14 @@
                                     <span class="text-muted"><?php echo $detail->getParcelleId(); ?></span>
                                 </td>
                                 <td class="<?php echo $classcepage; ?>">
+                                    <div class="pull-right m-3">
+                                        <?php if ($detail->isModified()): ?>
+                                        <a href="<?php echo url_for('parcellaire_parcelle_edit', array('id' => $detail->getDocument()->_id, 'parcelle_id' => $detail->parcelle_id)); ?>"><span class="glyphicon glyphicon-pencil"></span></a>
+                                        <?php else: ?>
+                                        <a href="<?php echo url_for('parcellaire_parcelle_edit', array('id' => $detail->getDocument()->_id, 'parcelle_id' => $detail->parcelle_id)); ?>"><span style="opacity: 0.2" class="text-muted glyphicon glyphicon-pencil"></span></a>
+                                        <?php endif ?>
+                                    </div>
+                                    <div>
                                     <span class="text-muted"><?php echo $detail->getProduitLibelle(); ?></span> <?php echo $cepage; ?><br/>
                                     <?php $aires = $detail->getIsInAires()->getRawValue(); if ($aires): ?>
                                         <span class="text-muted">Aire(s):</span>
@@ -123,7 +131,8 @@
                                         }?>
                                     <?php else: ?>
                                         <span class="text-danger">Aucune aire<span>
-                                        <?php endif; ?>
+                                    <?php endif; ?>
+                                    </div>
                                     </td>
                                     <td class="" style="text-align: center;"><?php echo $campagne_plantation; ?></td>
                                     <td class="" style="text-align: right;"><?php echoSuperficie($detail->superficie); ?>

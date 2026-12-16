@@ -330,4 +330,21 @@ class parcellaireActions extends sfActions {
         $this->etablissement = $this->getRoute()->getEtablissement();
         $this->potentiel = PotentielProduction::retrievePotentielProductionFromParcellaire($this->parcellaire);
     }
+
+    public function executeParcelleEdit(sfWebRequest $request) {
+        if(!$this->getUser()->isAdmin()) {
+            throw new sfError403Exception();
+        }
+        $this->parcellaire = $this->getRoute()->getParcellaire();
+        $this->etablissement = $this->parcellaire->getEtablissementObject();
+        $this->parcelle = $this->parcellaire->getParcelleFromParcellaireId($request->getParameter('parcelle_id'));
+
+        $this->form = new ParcellaireEditParcelleForm($this->parcelle);
+        if ($request->isMethod('post')) {
+            $this->form->bind($request->getParameter($this->form->getName()));
+            if ($this->form->isValid()) {
+                $this->form->doSave();
+            }
+        }
+    }
 }

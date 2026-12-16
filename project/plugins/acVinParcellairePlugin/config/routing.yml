@@ -28,6 +28,16 @@ parcellaire_visualisation:
   requirements:
     sf_method: [get, post]
 
+parcellaire_parcelle_edit:
+  url: /parcellaire/:id/edit/:parcelle_id
+  param: { module: parcellaire, action: parcelleEdit }
+  class: ParcellaireRoute
+  options:
+    model:    Parcellaire
+    type:     object
+  requirements:
+    sf_method: [get, post]
+
 parcellaire_potentiel_visualisation:
   url: /parcellaire/potentieldeproduction/:id
   param: { module: parcellaire, action: potentieldeproduction }
