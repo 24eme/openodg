@@ -305,6 +305,7 @@ class Controle extends BaseControle implements InterfacePieceDocument
         $d->parcellaire_geojson = $this->getGeoJson();
         $d->parcellaire_parcelles = $this->getParcellaireParcelles();
         $d->agent_libelle = $this->getAgent()->getNomAAfficher();
+        $d->produit_libelle = $this->getPoolProduit('libelle');
         $d->validation = false;
         $d->revision = $this->_rev;
         $d->audit->needs_to_be_saved = false;

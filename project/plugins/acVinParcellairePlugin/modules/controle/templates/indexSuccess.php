@@ -22,6 +22,7 @@
         <th class="col-xs-1">Date de la tournée</th>
         <th class="col-xs-1">Agent</th>
         <th class="col-xs-1">Type du controle</th>
+        <th class="col-xs-1">Produit</th>
         <th class="col-xs-3">Secteurs / Coopérateurs</th>
         <th class="col-xs-1 text-center">Nb opérateurs</th>
         <th class="col-xs-4"></th>
@@ -33,6 +34,7 @@
         <td><?php echo Date::francizeDate($tournee['date_tournee']); ?></td>
         <td><?php echo ($tournee['agent'])? $tournee['agent']->getNomAAfficher() : '' ?></td>
         <td><?php echo $tournee['type_tournee']; ?></td>
+        <td><?php echo $tournee['produit']; ?></td>
         <td>
             <p class="mb-0" title="<?php echo implode("\n", $tournee['secteurs']->getRawValue()); ?>" style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden; width: 300px;"><?php echo implode(", ", $tournee['secteurs']->getRawValue()); ?></p>
             <?php if(count($tournee['cooperatives'])): ?>

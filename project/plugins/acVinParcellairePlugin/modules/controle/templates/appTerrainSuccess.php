@@ -128,7 +128,8 @@
           if (!items.length) return '';
           const [y, m, d] = items[0].date_tournee.split('-');
           const agent = items[0].agent_libelle;
-          return `Tournée du ${d}/${m}/${y} par ${agent}`;
+          const produit = items[0].produit_libelle;
+          return `Tournée ${produit} du ${d}/${m}/${y} par ${agent}`;
       },
       nbParcellesOutOfDate(controleCible) {
           return Object.values(controleCible.parcelles).filter(parcelle => parcelle.isOutOfDate === true).length;
@@ -198,7 +199,8 @@
             const [y, m, d] = this.controleCourant.date_tournee.split('-');
             const heure = this.controleCourant.heure_tournee;
             const agent = this.controleCourant.agent_libelle;
-            return `Tournée du ${d}/${m}/${y} à ${heure} par ${agent}`;
+            const produit = this.controleCourant.produit_libelle;
+            return `Tournée ${produit} du ${d}/${m}/${y} à ${heure} par ${agent}`;
       },
       parcellesSorted() {
         const entries = Object.entries(this.controleCourant.parcelles)
@@ -333,7 +335,8 @@
             const heure = this.controleCourant.heure_tournee;
             const agent = this.controleCourant.agent_libelle;
             const parcelle = this.parcelleCourante.parcelle_id;
-            return `Tournée du ${d}/${m}/${y} à ${heure} par ${agent} parcelle ${parcelle} `;
+            const produit = this.controleCourant.produit_libelle;
+            return `Tournée ${produit} du ${d}/${m}/${y} à ${heure} par ${agent} parcelle ${parcelle} `;
         }
     };
     templates.audit.mounted = function() {

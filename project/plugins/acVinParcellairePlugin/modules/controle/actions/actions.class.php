@@ -26,6 +26,7 @@ class controleActions extends sfActions
                         'cooperatives' => [],
                         'date_tournee' => $c->date_tournee,
                         'agent' => $c->getAgent(),
+                        'produit' => $c->getPoolProduit('libelle'),
                         'type_tournee' => $c->type_tournee,
                         'statut' => $statut,
                         'ids' => []
