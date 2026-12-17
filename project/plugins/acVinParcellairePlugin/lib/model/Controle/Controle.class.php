@@ -91,19 +91,36 @@ class Controle extends BaseControle implements InterfacePieceDocument
         return $this->parcellaire_obj;
     }
 
+    private function hasCorrespondanceProduit($produitsFilter, $produit_hash) {
+        $result = false;
+        foreach ($produitsFilter as $produitFilter) {
+            if (strpos($produit_hash, $produitFilter) !== false) {
+                $result = true;
+                break;
+            }
+        }
+        return $result;
+    }
+
     public function getParcellaireParcelles()
     {
         $parcellaire = $this->getParcellaire();
         $parcelles = [];
-        if ($parcellaire) foreach ($parcellaire->getParcelles() as $key => $parcelle) {
-            if (!($parcelle->isRealProduit() && ParcellaireConfiguration::getInstance()->hasShowFilterProduitsConfiguration())) continue;
-            if (ControleConfiguration::getInstance()->hasProduitFilter() && strpos($parcelle->produit_hash, ControleConfiguration::getInstance()->getProduitFilter()) === false) continue;
-            $parcelles[$key] = $parcelle->getData();
-            $parcelles[$key]->hasProblemExpirationCepage = $parcelle->hasProblemExpirationCepage();
-            $parcelles[$key]->hasProblemEcartPieds = $parcelle->hasProblemEcartPieds();
-            $parcelles[$key]->hasProblemCepageAutorise = $parcelle->hasProblemExpirationCepage();
-            $parcelles[$key]->hasJeunesVignes = $parcelle->isJeunesVignes() && ParcellaireConfiguration::getInstance()->isJeunesVignesEnabled();
-            $parcelles[$key]->aires = $parcelle->getIsInAires();
+        if ($parcellaire) {
+            $produitsFilter = $this->getPoolProduit('produit_hashes');
+            if ($produitsFilter && !is_array($produitsFilter)) {
+                $produitsFilter = [$produitsFilter];
+            }
+            foreach ($parcellaire->getParcelles() as $key => $parcelle) {
+                if (!($parcelle->isRealProduit() && ParcellaireConfiguration::getInstance()->hasShowFilterProduitsConfiguration())) continue;
+                if ($produitsFilter && !$this->hasCorrespondanceProduit($produitsFilter, $parcelle->produit_hash)) continue;
+                $parcelles[$key] = $parcelle->getData();
+                $parcelles[$key]->hasProblemExpirationCepage = $parcelle->hasProblemExpirationCepage();
+                $parcelles[$key]->hasProblemEcartPieds = $parcelle->hasProblemEcartPieds();
+                $parcelles[$key]->hasProblemCepageAutorise = $parcelle->hasProblemExpirationCepage();
+                $parcelles[$key]->hasJeunesVignes = $parcelle->isJeunesVignes() && ParcellaireConfiguration::getInstance()->isJeunesVignesEnabled();
+                $parcelles[$key]->aires = $parcelle->getIsInAires();
+            }
         }
         return $parcelles;
     }
