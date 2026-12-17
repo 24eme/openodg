@@ -68,8 +68,8 @@
                     <?php echo ($tournee['agent'])? $tournee['agent']->getNomAAfficher() : '' ?><br />
                     <?php echo count($tournee['operateurs']); ?> op.
                 </div>
-                <div class="col-xs-2 text-right text-primary">
-                    <span class="glyphicon glyphicon-chevron-right h1"></span>
+                <div class="col-xs-2 text-right text-primary h1">
+                    <span class="glyphicon glyphicon-chevron-right"></span>
                 </div>
             </div>
         </a>
