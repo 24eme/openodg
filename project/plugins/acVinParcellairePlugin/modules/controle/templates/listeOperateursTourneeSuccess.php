@@ -12,9 +12,10 @@
 <table class="table table-bordered table-striped">
     <thead>
     <tr>
-        <th class="col-xs-4">Opérateurs</th>
+        <th class="col-xs-3">Opérateurs</th>
         <th class="col-xs-2">Type de tournée</th>
-        <th class="col-xs-6" colSpan="3">Documents</th>
+        <th class="col-xs-2">Produit</th>
+        <th class="col-xs-5" colSpan="3">Documents</th>
     </tr>
     </thead>
     <tbody>
@@ -24,6 +25,7 @@
                 <a href="<?php echo url_for("controle_operateur", array('identifiant' => $controle->identifiant)) ?>"><?php echo $controle->declarant->raison_sociale ?></a>
             </td>
             <td><?php echo $controle->type_tournee; ?></td>
+            <td><?php echo $controle->getPoolProduit('libelle'); ?></td>
             <td>
                 <a href="<?php echo url_for('controle_pdf', array('id' => $controle->_id)); ?>">PDF du contrôle</a>
             </td>

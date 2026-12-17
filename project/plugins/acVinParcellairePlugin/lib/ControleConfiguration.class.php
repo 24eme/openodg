@@ -29,9 +29,17 @@ class ControleConfiguration extends DeclarationConfiguration {
       return sfConfig::get('app_controle_'.$type);
     }
 
-    public function getAllPointsDeControle()
+    public function getAllPointsDeControle($poolProduits = null)
     {
-        return $this->configuration['points_de_controle'];
+        if (!$poolProduits) {
+            return $this->configuration['points_de_controle'];
+        }
+        return array_filter(
+            $this->configuration['points_de_controle'],
+            function ($value) use ($poolProduits) {
+                return isset($value['pool_produits']) && in_array($poolProduits, $value['pool_produits']);
+            }
+        );
     }
 
     public function getLibellePointDeControle($clePointControle)
