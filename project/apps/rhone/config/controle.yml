@@ -6,10 +6,9 @@ all:
           produit_hashes:
             - "/CDR/"
           libelle: "Côtes du Rhône"
-          points_de_controle:
-            - "points_de_controle_AOC"
-      points_de_controle_AOC:
+      points_de_controle:
         pratiques_culturales_desherbage:
+          pool_produits: ["CDR"]
           libelle: Pratiques culturales - Le désherbage
           constats:
             RTMS003:
@@ -24,6 +23,7 @@ all:
               terrain: true
               documentaire: false
         pratiques_culturales_modification_parcelles:
+          pool_produits: ["CDR"]
           libelle: Pratiques culturales - modification des parcelles
           constats:
             RTMS0041:
@@ -49,6 +49,7 @@ all:
               terrain: true
               documentaire: false
         installation_agrivoltaique:
+          pool_produits: ["CDR"]
           libelle: Installation agrivoltaïque
           constats:
             RTMS0043:
@@ -63,6 +64,7 @@ all:
               terrain: true
               documentaire: false
         dispositions_particulieres_de_recolte:
+          pool_produits: ["CDR"]
           libelle: Dispositions particulières de récolte
           constats:
             RTMS005:
@@ -77,6 +79,7 @@ all:
               terrain: true
               documentaire: false
         pratiques_oenologiques_enrichissement:
+          pool_produits: ["CDR"]
           libelle: Pratiques œnologiques - Enrichissement
           constats:
             RTMS007:
@@ -91,6 +94,7 @@ all:
               terrain: true
               documentaire: false
         pratiques_oenologiques_charbons:
+          pool_produits: ["CDR"]
           libelle: Pratiques œnologiques - Charbons
           constats:
             RTMS008:
@@ -105,6 +109,7 @@ all:
               terrain: true
               documentaire: false
         periode_vins_circuleatio_entre_entrepositaires_agrees:
+          pool_produits: ["CDR"]
           libelle: Période au cours de laquelle les vins ne peuvent circuler entre entrepositaires agréés
           constats:
             RTMS009:
@@ -119,6 +124,7 @@ all:
               terrain: true
               documentaire: false
         obligation_declarative_drev:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de revendication"
           constats:
             RTMS010:
@@ -133,6 +139,7 @@ all:
               terrain: false
               documentaire: true
         obligation_declarative_drap:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de renonciation à produire"
           constats:
             RTMS011:
@@ -147,6 +154,7 @@ all:
               terrain: false
               documentaire: true
         obligation_declarative_transaction:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de transaction en vrac ou de mise en vente en vrac au consommateur et Déclaration relative à l'expédition hors du territoire national d'un vin non conditionné"
           constats:
             RTMS013:
@@ -161,6 +169,7 @@ all:
               terrain: false
               documentaire: true
         obligation_declarative_conditionnement:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de conditionnement"
           constats:
             RTMS014:
@@ -175,6 +184,7 @@ all:
               terrain: false
               documentaire: true
         obligation_declarative_repli:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de repli"
           constats:
             RTMS015:
@@ -189,6 +199,7 @@ all:
               terrain: false
               documentaire: true
         obligation_declarative_declassement:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de déclassement"
           constats:
             RTMS016:
@@ -203,6 +214,7 @@ all:
               terrain: false
               documentaire: true
         obligation_declarative_remaniement_parcelles:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Remaniement des parcelles"
           constats:
             RTMS017:
@@ -217,6 +229,7 @@ all:
               terrain: false
               documentaire: true
         conformite_analytique_du_produit:
+          pool_produits: ["CDR"]
           libelle: "Obligation déclarative : Déclaration de déclassement"
           constats:
             RTMSEA11:
@@ -253,6 +266,7 @@ all:
               terrain: false
               documentaire: true
         conformite_organoleptique_produit:
+          pool_produits: ["CDP"]
           libelle: Conformité organoleptique du produit
           constats:
             RTMSEA21:
