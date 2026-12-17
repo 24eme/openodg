@@ -1,9 +1,6 @@
 <script id="dataJson" type="application/json">
 <?php echo $sf_data->getRaw('json') ?>
 </script>
-<script id="dataConf" type="application/json">
-<?php echo $sf_data->getRaw('points_de_controle') ?>
-</script>
 <script>
     const { createWebHashHistory, createRouter, useRoute, useRouter } = VueRouter
     const { createApp } = Vue;
@@ -49,7 +46,6 @@
     }
 
     const server_controle = JSON.parse(document.getElementById("dataJson").textContent);
-    const points_de_controle = JSON.parse(document.getElementById("dataConf").textContent);
     let localstorage_updated = false;
 
     let isStartingup = true;
@@ -247,7 +243,6 @@
         return {
           controleCourant: controles[route.params.id],
           parcelleCourante: controles[route.params.id].parcelles[route.params.parcelle],
-          pointsDeControle: points_de_controle,
           date_tournee: date_tournee,
           isSaved: updateDataSynchroStatusBasedOnNeedsToBeSaved(),
           warnings: [],
