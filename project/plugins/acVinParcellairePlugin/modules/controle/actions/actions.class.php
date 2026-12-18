@@ -67,8 +67,18 @@ class controleActions extends sfActions
         foreach(ControleClient::getInstance()->getTypes() as $type) {
             $this->nb_controles_by_types[$type] = 0;
         }
+        foreach(ControleConfiguration::getInstance()->getPoolProduits() as $poolProduits) {
+            if (!empty($poolProduits['libelle'])) {
+                $this->nb_controles_by_types[$poolProduits['libelle']] = 0;
+            }
+        }
         foreach($this->controles_a_planifier as $c) {
-            $this->nb_controles_by_types[$c->type_tournee]++;
+            if (isset($this->nb_controles_by_types[$c->type_tournee])) {
+                $this->nb_controles_by_types[$c->type_tournee]++;
+            }
+            if (isset($this->nb_controles_by_types[$c->getPoolProduit('libelle')])) {
+                $this->nb_controles_by_types[$c->getPoolProduit('libelle')]++;
+            }
             $this->nb_controles_by_types['Tous']++;
         }
     }
