@@ -15,8 +15,8 @@
     <template v-for="(parcelle, key) in parcelles">
     <RouterLink :to="{ name: 'map_parcelle', params: { idu: parcelle.idu }}" v-if="!idu ||parcelle.idu == idu" class="list-group-item" :class="{ 'list-group-item-success': parcelle.controle.saisie == 1 }">
         <div class="row">
-            <div class="col-xs-2 text-left" :class="{'text-primary': idu && parcelle.controle.saisie != 1 }">
-                <span class="glyphicon glyphicon-map-marker h1"></span>
+            <div class="col-xs-2 text-left h1" :class="{'text-primary': idu && parcelle.controle.saisie != 1 }">
+                <span class="glyphicon glyphicon-map-marker"></span>
             </div>
             <div class="col-xs-8">
                 <h4 class="list-group-item-heading">{{ parcelle.cepage }} <small><br />{{ parcelle.source_produit_libelle }}<br />{{ parcelle.campagne_plantation }}</small></h4>
