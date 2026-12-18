@@ -32,7 +32,7 @@ class Controle extends BaseControle implements InterfacePieceDocument
         }
         $this->date = $date;
         $this->campagne = ConfigurationClient::getInstance()->buildCampagne($date);
-        $this->set('_id', ControleClient::TYPE_COUCHDB."-".$identifiant."-".str_replace('-', '', $date));
+        $this->set('_id', ControleClient::TYPE_COUCHDB."-".$identifiant."-".str_replace('-', '', $date).ControleClient::getInstance()->getPostfixId($identifiant,$date));
         $this->initDocuments();
         $this->storeDeclarant();
         $this->initPotentielProductionProduits();
@@ -52,14 +52,6 @@ class Controle extends BaseControle implements InterfacePieceDocument
             $this->document->secteur = $etablissement->secteur;
         }
         $this->liaisons_operateurs = $this->getLiaisonsCooperative();
-    }
-
-    public function getTypeTournee() {
-        $t = $this->_get('type_tournee');
-        if (!$t) {
-            return ControleClient::CONTROLE_TYPE_SUIVI;
-        }
-        return $t;
     }
 
     public function getLiaisonsCooperative() {
@@ -99,19 +91,36 @@ class Controle extends BaseControle implements InterfacePieceDocument
         return $this->parcellaire_obj;
     }
 
+    private function hasCorrespondanceProduit($produitsFilter, $produit_hash) {
+        $result = false;
+        foreach ($produitsFilter as $produitFilter) {
+            if (strpos($produit_hash, $produitFilter) !== false) {
+                $result = true;
+                break;
+            }
+        }
+        return $result;
+    }
+
     public function getParcellaireParcelles()
     {
         $parcellaire = $this->getParcellaire();
         $parcelles = [];
-        if ($parcellaire) foreach ($parcellaire->getParcelles() as $key => $parcelle) {
-            if (!($parcelle->isRealProduit() && ParcellaireConfiguration::getInstance()->hasShowFilterProduitsConfiguration())) continue;
-            if (ControleConfiguration::getInstance()->hasProduitFilter() && strpos($parcelle->produit_hash, ControleConfiguration::getInstance()->getProduitFilter()) === false) continue;
-            $parcelles[$key] = $parcelle->getData();
-            $parcelles[$key]->hasProblemExpirationCepage = $parcelle->hasProblemExpirationCepage();
-            $parcelles[$key]->hasProblemEcartPieds = $parcelle->hasProblemEcartPieds();
-            $parcelles[$key]->hasProblemCepageAutorise = $parcelle->hasProblemExpirationCepage();
-            $parcelles[$key]->hasJeunesVignes = $parcelle->isJeunesVignes() && ParcellaireConfiguration::getInstance()->isJeunesVignesEnabled();
-            $parcelles[$key]->aires = $parcelle->getIsInAires();
+        if ($parcellaire) {
+            $produitsFilter = $this->getPoolProduit('produit_hashes');
+            if ($produitsFilter && !is_array($produitsFilter)) {
+                $produitsFilter = [$produitsFilter];
+            }
+            foreach ($parcellaire->getParcelles() as $key => $parcelle) {
+                if (!($parcelle->isRealProduit() && ParcellaireConfiguration::getInstance()->hasShowFilterProduitsConfiguration())) continue;
+                if ($produitsFilter && !$this->hasCorrespondanceProduit($produitsFilter, $parcelle->produit_hash)) continue;
+                $parcelles[$key] = $parcelle->getData();
+                $parcelles[$key]->hasProblemExpirationCepage = $parcelle->hasProblemExpirationCepage();
+                $parcelles[$key]->hasProblemEcartPieds = $parcelle->hasProblemEcartPieds();
+                $parcelles[$key]->hasProblemCepageAutorise = $parcelle->hasProblemExpirationCepage();
+                $parcelles[$key]->hasJeunesVignes = $parcelle->isJeunesVignes() && ParcellaireConfiguration::getInstance()->isJeunesVignesEnabled();
+                $parcelles[$key]->aires = $parcelle->getIsInAires();
+            }
         }
         return $parcelles;
     }
@@ -296,6 +305,7 @@ class Controle extends BaseControle implements InterfacePieceDocument
         $d->parcellaire_geojson = $this->getGeoJson();
         $d->parcellaire_parcelles = $this->getParcellaireParcelles();
         $d->agent_libelle = $this->getAgent()->getNomAAfficher();
+        $d->produit_libelle = $this->getPoolProduit('libelle');
         $d->validation = false;
         $d->revision = $this->_rev;
         $d->audit->needs_to_be_saved = false;
@@ -659,5 +669,18 @@ class Controle extends BaseControle implements InterfacePieceDocument
                 $parcelle->updateNoeudControle();
             }
         }
+    }
+
+    public function getPoolProduit($node = null)
+    {
+        $datas = [];
+        if ($this->type_produit) {
+            $pool = ControleConfiguration::getInstance()->getPoolProduits();
+            if ($pool && !empty($pool[$this->type_produit])) {
+                $datas = $pool[$this->type_produit];
+            }
+        }
+        if ($node && empty($datas[$node])) return null;
+        return ($node)? $datas[$node] : $datas;
     }
 }

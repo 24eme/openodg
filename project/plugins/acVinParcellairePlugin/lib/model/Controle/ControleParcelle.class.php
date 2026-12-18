@@ -135,7 +135,7 @@ class ControleParcelle extends BaseControleParcelle
 
     public function needsUpdateNoeudControle()
     {
-        $pointsDeControle = ControleConfiguration::getInstance()->getAllPointsDeControle();
+        $pointsDeControle = ControleConfiguration::getInstance()->getAllPointsDeControle($this->getDocument()->type_produit);
         foreach ($pointsDeControle as $idPoint => $dataPoint) {
             if (! $this->controle->points->exist($idPoint)) {
                 return true;
@@ -151,7 +151,7 @@ class ControleParcelle extends BaseControleParcelle
 
     public function updateNoeudControle()
     {
-        $pointsDeControle = ControleConfiguration::getInstance()->getAllPointsDeControle();
+        $pointsDeControle = ControleConfiguration::getInstance()->getAllPointsDeControle($this->getDocument()->type_produit);
         foreach ($pointsDeControle as $idPoint => $dataPoint) {
             if (! $this->controle->points->exist($idPoint)) {
                 $this->controle->points->add($idPoint, array('libelle' => $dataPoint['libelle']));
