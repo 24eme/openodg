@@ -29,7 +29,7 @@ parcellaire_visualisation:
     sf_method: [get, post]
 
 parcelle_modification_delete:
-  url: /parcellaire/modification/:id/:parcelle_id/delete/:date
+  url: /parcellaire/:id/modification/:parcelle_id/delete/:date
   param: { module: parcellaire, action: parcelleModificationDelete }
   class: ParcellaireRoute
   options:
