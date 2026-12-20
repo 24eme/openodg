@@ -61,7 +61,7 @@ all:
 #        CotesduRhoneVillagesNyons:
 #          name: "Côtes du Rhône Villages Nyons"
 #          color: "#00897B"
-#          denomination_id: 
+#          denomination_id:
         CotesduRhoneVillagesPlandeDieu:
           name: "Côtes du Rhône Villages Plan de Dieu"
           color: "#F4511E"
@@ -89,7 +89,7 @@ all:
 #        CotesduRhoneVillagesSaintAndeol:
 #          name: "Côtes du Rhône Villages Saint-Andéol"
 #          color: "#F9A825"
-#          denomination_id: 
+#          denomination_id:
         CotesduRhoneVillagesSainte-Cecile:
           name: "Côtes du Rhône Villages Sainte-Cecile"
           color: "#AD1457"
@@ -121,7 +121,7 @@ all:
 #        CotesduRhoneVillagesVaisonlaRomaine:
 #          name: "Côtes du Rhône Villages Vaison la Romaine"
 #          color: "#9E9D24"
-#          denomination_id: 
+#          denomination_id:
         CotesduRhoneVillagesValreas:
           name: "Côtes du Rhône Villages Valreas"
           color: "#FF8F00"
@@ -129,7 +129,7 @@ all:
 #        CotesduRhoneVillagesVisan:
 #          name: "Côtes du Rhône Villages Visan"
 #          color: "#EF6C00"
-#          denomination_id: 
+#          denomination_id:
         CotesduVivarais:
           name: "Cotes du Vivarais"
           color: "#4527A0"
@@ -181,7 +181,7 @@ all:
 #        Vacqueyras:
 #          name: "Vacqueyras"
 #          color: "#8D6E63"
-#          denomination_id: 
+#          denomination_id:
         VDNMuscatdeBeaumesdeVenise:
           name: "VDN Muscat de Beaumes de Venise"
           color: "#42A5F5"
@@ -198,6 +198,7 @@ all:
         CotesduRhone_rouge:
           synthese_libelle: "Côtes du Rhône - Rouge"
           filter_parcellaire_produit_hash: 'appellations/CDR'
+          produit_hash: certifications/AOP/genres/TRANQ/appellations/CDR/mentions/DEFAUT/lieux/DEFAUT/couleurs/rouge/cepages/DEFAUT
           categories:
             cepages_principaux: ['GRENACHE N', 'SYRAH N', 'MOURVEDRE N']
             cepages_accessoires: ['BOURBOULENC B', 'BRUN ARGENTÉ N', 'CAMARÈSE N', 'VACCARÈSE N', 'CALADOC N', 'CARIGNAN N', 'CINSAUT N', 'CLAIRETTE B', 'CLAIRETTE ROSE RS', 'COUNOISE N', 'COUSTON N', 'GRENACHE BLANC B', 'GRENACHE GRIS G', 'MARSANNE B', 'MARSELAN N', 'MUSCARDIN N', 'PIQUEPOUL BLANC B', 'PIQUEPOUL NOIR N', 'ROUSSANNE B', 'TERRET NOIR N', 'UGNI BLANC B', 'VIOGNIER B']
@@ -240,6 +241,7 @@ all:
         CotesduRhone_rose:
           synthese_libelle: "Côtes du Rhône - Rosé"
           filter_parcellaire_produit_hash: 'appellations/CDR'
+          produit_hash: certifications/AOP/genres/TRANQ/appellations/CDR/mentions/DEFAUT/lieux/DEFAUT/couleurs/rose/cepages/DEFAUT
           categories:
             cepages_principaux: ['GRENACHE N', 'SYRAH N', 'MOURVEDRE N']
             cepages_accessoires: ['BOURBOULENC B', 'BRUN ARGENTÉ N', 'CAMARÈSE N', 'VACCARÈSE N', 'CALADOC N', 'CARIGNAN N', 'CINSAUT N', 'CLAIRETTE B', 'CLAIRETTE ROSE RS', 'COUNOISE N', 'COUSTON N', 'GRENACHE BLANC B', 'GRENACHE GRIS G', 'MARSANNE B', 'MARSELAN N', 'MUSCARDIN N', 'PIQUEPOUL BLANC B', 'PIQUEPOUL NOIR N', 'ROUSSANNE B', 'TERRET NOIR N', 'UGNI BLANC B', 'VIOGNIER B']
@@ -282,6 +284,7 @@ all:
         CotesduRhone_blanc:
           synthese_libelle: "Côtes du Rhône - Blanc"
           filter_parcellaire_produit_hash: 'appellations/CDR'
+          produit_hash: certifications/AOP/genres/TRANQ/appellations/CDR/mentions/DEFAUT/lieux/DEFAUT/couleurs/blanc/cepages/DEFAUT
           categories:
             cepages_principaux: ['BOURBOULENC B', 'CLAIRETTE B', 'GRENACHE BLANC B', 'MARSANNE B', 'ROUSSANNE B', 'VIOGNIER B']
             cepages_accessoires: ['CLAIRETTE ROSE RS', 'GRENACHE GRIS G', 'PIQUEPOUL BLANC B', 'UGNI BLANC B']
@@ -297,6 +300,40 @@ all:
               category: "cepages_principaux"
               sens: ">="
               limit: 0.8
+        Tavel:
+          synthese_libelle: "Tavel"
+          filter_parcellaire_produit_hash: 'appellations/TAV'
+          produit_hash: certifications/AOP/genres/TRANQ/appellations/TAV/mentions/DEFAUT/lieux/DEFAUT/couleurs/rose/cepages/DEFAUT
+          categories:
+            cepages_principaux: ['BOURBOULENC B', 'CINSAUT N', 'CLAIRETTE B', 'CLAIRETTE ROSE RS', 'GRENACHE BLANC B', 'GRENACHE GRIS G', 'GRENACHE N', 'MOURVÈDRE N', 'PIQUEPOUL BLANC B', 'PIQUEPOUL GRIS G', 'PIQUEPOUL NOIR N', 'SYRAH N']
+            cepages_accessoires: ['CALITOR N', 'CARIGNAN BLANC B', 'CARIGNAN N']
+            cepages_grenaches: ['GRENACHE N', 'GRENACHE BLANC B', 'GRENACHE GRIS G']
+          regles:
+            -
+              fonction: "ProportionSomme"
+              category: "cepages_couleur"
+              sens: "<="
+              limit: 1
+            -
+              fonction: "ProportionSomme"
+              category: "cepages_grenaches"
+              sens: ">="
+              limit: 0.3
+            -
+              fonction: "ProportionSomme"
+              category: "cepage_grenache"
+              sens: "<="
+              limit: 0.6
+            -
+              fonction: "ProportionChaque"
+              category: "cepages_principaux"
+              sens: "<="
+              limit: 0.6
+            -
+              fonction: "ProportionChaque"
+              category: "cepages_accessoires"
+              sens: "<="
+              limit: 0.1
       irrigable:
         engagements: true
         vciIrrigation: true
