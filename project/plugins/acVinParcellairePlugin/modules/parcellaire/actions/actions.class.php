@@ -362,4 +362,11 @@ class parcellaireActions extends sfActions {
         return $this->redirect('parcellaire_convert_csv', array('parcellaire_id' => $parcellaire->_id));
     }
 
+    public function executeParcelleModifications(sfWebRequest $request) {
+        if(!$this->getUser()->isAdmin()) {
+            throw new sfError403Exception();
+        }
+        $this->parcellaire = $this->getRoute()->getParcellaire();
+        $this->etablissement = $this->parcellaire->getEtablissementObject();
+    }
 }
