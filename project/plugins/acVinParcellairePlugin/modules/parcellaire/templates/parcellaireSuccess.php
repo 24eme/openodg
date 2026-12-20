@@ -42,7 +42,9 @@ $list_idu = [];
 <?php include_partial('global/flash'); ?>
 <?php if ($parcellaire->hasModificationErrors()): ?>
 <p class="alert alert-warning">
-    <span class="glyphicon glyphicon-warning-sign"></span> Des modifications demandées n'ont pas être exécutée car le CVI a changé.
+    <span class="glyphicon glyphicon-warning-sign"></span>
+    Des modifications demandées n'ont pas être exécutée car le CVI a changé
+    <a href="<?php echo url_for('parcellaire_modification_view', array('id' => $parcellaire->_id)); ?>">Voir les modifications</a>
 </p>
 <?php endif; ?>
 
