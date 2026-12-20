@@ -191,7 +191,7 @@ class Parcellaire extends BaseParcellaire {
 
     public function addAttributeModification($parcelle, $key, $new_value) {
         $this->attribute_modifications->add($parcelle->parcelle_id);
-        $date = date('Y-m-d\TH:i:s.').explode('.', microtime(true))[1];
+        $date = date('Y-m-d\TH:i:s:').explode('.', microtime(true))[1];
         $pid = $parcelle->parcelle_id;
         $action = array(
             'action' => 'modify',
