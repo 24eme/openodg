@@ -204,6 +204,17 @@ class Parcellaire extends BaseParcellaire {
         $m = $this->attribute_modifications[$pid]->add($date, $action);
     }
 
+    public function hasModificationErrors() {
+        foreach ($this->attribute_modifications as $pid => $modifications) {
+            foreach ($modifications as $date => $modif) {
+                if (!$modif->executed) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public function addParcelle($idu, $source_produit_libelle, $cepage, $campagne_plantation, $commune, $lieu = null, $produit = null, $formatNumeroOrdre = "%02d") {
         $attributes = array(
             'idu' => $idu,

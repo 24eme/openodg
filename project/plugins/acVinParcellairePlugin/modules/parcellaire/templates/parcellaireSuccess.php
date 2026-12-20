@@ -40,6 +40,11 @@ $list_idu = [];
 </div>
 
 <?php include_partial('global/flash'); ?>
+<?php if ($parcellaire->hasModificationErrors()): ?>
+<p class="alert alert-warning">
+    <span class="glyphicon glyphicon-warning-sign"></span> Des modifications demandées n'ont pas être exécutée car le CVI a changé.
+</p>
+<?php endif; ?>
 
 <?php if($parcellaire): ?>
     <div class="well">
