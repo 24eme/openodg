@@ -343,7 +343,9 @@ class parcellaireActions extends sfActions {
         if ($request->isMethod('post')) {
             $this->form->bind($request->getParameter($this->form->getName()));
             if ($this->form->isValid()) {
-                $this->form->doSave();
+                if ($this->form->doSave()) {
+                    return $this->redirect('parcellaire_convert_csv', array('parcellaire_id' => $this->parcellaire->_id));
+                }
             }
         }
     }

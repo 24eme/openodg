@@ -18,16 +18,19 @@ class ParcellaireEditParcelleForm extends sfForm
 
     public function doSave()
     {
-
+        $modified = false;
         if ($this->parcelle->source_produit_libelle != $this->getValue('source_produit_libelle')) {
-            $this->parcelle->getDocument()->addAttributeModification($parcelle, 'source_produit_libelle', $this->getValue('source_produit_libelle'));
-            print_r(['modification du libelle', $this->parcelle->getDocument()->attribute_modifications]);exit;
+            $this->parcelle->getDocument()->addAttributeModification($this->parcelle, 'source_produit_libelle', $this->getValue('source_produit_libelle'));
+            $modified = true;
         }
-
         if ($this->parcelle->superficie != $this->getValue('superficie')) {
-            $this->parcelle->getDocument()->addAttributeModification($parcelle, 'superficie', $this->getValue('superficie'));
-            print_r(['modification du superficie', $this->parcelle->getDocument()->attribute_modifications]);exit;
+            $this->parcelle->getDocument()->addAttributeModification($this->parcelle, 'superficie', $this->getValue('superficie'));
+            $modified = true;
         }
+        if ($modified) {
+            $this->parcelle->getDocument()->save();
+        }
+        return $modified;
     }
 
 }

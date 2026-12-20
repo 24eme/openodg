@@ -176,13 +176,13 @@ class Parcellaire extends BaseParcellaire {
         foreach($this->attribute_modifications[$pid] as $date => $action) {
             $read_key = $action['key'];
             $action->executed = false;
-            if ($read_key == 'produit' && strpos($action['value_new'], '/') !== false) {
-                $read_key = 'source_produit_libelle';
-            }
             if ($attributes[$read_key] != $action['value_origin']) {
                 continue;
             }
             $attributes[$action['key']] = $action['value_new'];
+            if ($action['key'] == 'source_produit_libelle') {
+                $attributes['produit'] = null;
+            }
             $action->executed = true;
             $attributes['modified'] = true;
         }
@@ -191,14 +191,15 @@ class Parcellaire extends BaseParcellaire {
 
     public function addAttributeModification($parcelle, $key, $new_value) {
         $this->attribute_modifications->add($parcelle->parcelle_id);
-        $date = date('u');
+        $date = date('Y-m-d\TH:i:s.').explode('.', microtime(true))[1];
+        $pid = $parcelle->parcelle_id;
         $action = array(
-            'action' => 'modification',
-            'pid' => $parcelle->parcelle_id,
+            'action' => 'modify',
+            'pid' => $pid,
             'key' => $key,
             'date_creation' => $date,
             'value_new' => $new_value,
-            'value_origin' => $parcelle->{$key}
+            'value_origin' => $parcelle[$key]
         );
         $m = $this->attribute_modifications[$pid]->add($date, $action);
     }
@@ -233,7 +234,6 @@ class Parcellaire extends BaseParcellaire {
         $p->numero_ordre = explode('-', $pid)[1];
         if (!isset($attributes['produit']) || !$attributes['produit']) {
             $attributes['produit'] = $this->getConfiguration()->identifyProductByLibelle($attributes['source_produit_libelle']);
-            print_r(['new produit' => $pid]);
         }
         if ($attributes['produit']) {
             $p->produit_hash = $attributes['produit']->getHash();
