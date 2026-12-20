@@ -349,4 +349,17 @@ class parcellaireActions extends sfActions {
             }
         }
     }
+
+    public function executeParcelleModificationDelete(sfWebRequest $request) {
+        if(!$this->getUser()->isAdmin()) {
+            throw new sfError403Exception();
+        }
+        $parcellaire = $this->getRoute()->getParcellaire();
+        if ($parcellaire->exist('attribute_modifications') && $parcellaire->attribute_modifications->exist($request->getParameter('parcelle_id')) ) {
+            $parcellaire->attribute_modifications->get($request->getParameter('parcelle_id'))->remove($request->getParameter('date'));
+            $parcellaire->save();
+        }
+        return $this->redirect('parcellaire_convert_csv', array('parcellaire_id' => $parcellaire->_id));
+    }
+
 }

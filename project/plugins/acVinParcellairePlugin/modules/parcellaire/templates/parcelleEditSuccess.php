@@ -9,11 +9,19 @@
 
 <h1>Édition de la parcelle <?php echo $parcelle->parcelle_id; ?></h1>
 
-<?php if (isset($parcellaire->attribute_modifications[$parcelle->parcelle_id])): ?>
+<?php if ($parcellaire->attribute_modifications->exist($parcelle->parcelle_id)): ?>
 <h2>Listing des modification effectuées par rapport au CVI</h2>
 
-<?php foreach($parcellaire->attribute_modifications[$parcelle->parcelles_id] as $date => $actions): ?>
+<table class="table">
+<?php foreach($parcellaire->attribute_modifications->get($parcelle->parcelle_id) as $date => $action): ?>
+    <tr>
+        <td><?php echo $action->action; ?></td>
+        <td><?php echo $action->key; ?></td>
+        <td><code><?php echo $action->value_origin;?></code> devient <code><?php echo $action->value_new; ?></code></td>
+        <td><a href="<?php echo url_for('parcelle_modification_delete', array('parcelle_id' => $parcelle->parcelle_id, 'id' => $parcellaire->_id, 'date' => $date)); ?>">x</a></td>
+    </tr>
 <?php endforeach; ?>
+</table>
 
 <?php endif; ?>
 
