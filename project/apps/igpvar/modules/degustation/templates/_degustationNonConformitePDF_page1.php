@@ -62,6 +62,10 @@
       <?php endif ?>
     </ul>
   </td></tr>
+  <?php if ($lot->isSecondPassage()): ?>
+        <br/>
+        <tr><td>En l'absence de réponse de votre part dans un délai d'un mois le dossier sera transmis à notre organisme d'inspection pour déclenchement d'un contrôle externe.</td></tr>
+  <?php endif; ?>
 </table><br/><br/>
 
 <table>
