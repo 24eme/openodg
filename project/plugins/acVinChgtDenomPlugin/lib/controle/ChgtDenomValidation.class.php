@@ -169,7 +169,7 @@ class ChgtDenomValidation extends DocumentValidation
 
     $doc_origine = acCouchdbManager::getClient()->find($this->document->changement_origine_id_document);
 
-      if (method_exists($doc_origine, 'getLot') === false) {
+      if (!$doc_origine || method_exists($doc_origine, 'getLot') === false) {
         return null;
       }
 

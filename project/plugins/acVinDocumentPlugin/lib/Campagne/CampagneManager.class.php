@@ -33,6 +33,10 @@ class CampagneManager {
         return preg_replace('/-.*/', '', $this->getCurrent());
     }
 
+    public function getCurrentNextYearPeriode() {
+        return preg_replace('/-.*/', '', $this->getCurrentNext());
+    }
+
     public function getCurrentAnneeRecolte() {
 
         return $this->getCurrentYearPeriode();

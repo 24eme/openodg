@@ -77,6 +77,7 @@ Parcellaire:
                               produit_hash: { }
                               source_produit_libelle: { }
                               parcelle_id: { }
+                              modified: { required: false }
 
       parcelles:
         type: collection
@@ -109,6 +110,7 @@ Parcellaire:
                   produit_hash: { }
                   source_produit_libelle: { }
                   parcelle_id: {}
+                  modified: { required: false }
       pieces:
         type: array_collection
         definition:
@@ -130,7 +132,25 @@ Parcellaire:
                     definition:
                       fields:
                         '*': { }
-
+      attribute_modifications:
+        type: collection
+        definition:
+          fields:
+            '*':
+              type: collection
+              definition:
+                fields:
+                  '*':
+                    type: collection
+                    definition:
+                      fields:
+                        action: { }
+                        key: { }
+                        value_origin: { }
+                        value_new: { }
+                        pid: { }
+                        executed: { }
+                        date_creation: { }
 
 Aire:
   definition:
@@ -156,6 +176,7 @@ Controle:
       date_tournee: { }
       heure_tournee: { }
       type_tournee: { }
+      type_produit: { }
       agent_identifiant: { }
       identifiant: { }
       campagne: { }

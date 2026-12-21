@@ -53,6 +53,9 @@ document.querySelectorAll(".tableParcellaire input.affecte_superficie").forEach(
 document.querySelectorAll(".tableParcellaire tr td").forEach(function (td) {
   if (td.parentElement.querySelector('.switch')) {
     td.addEventListener('click', function (e) {
+      if(e.target.closest('a')) {
+        return false;
+      }
       elem = e.currentTarget.parentElement.querySelector('.switch');
       elem.checked = !elem.checked;
       elem.checked ? elem.parentElement.parentElement.parentElement.classList.add('success') : elem.parentElement.parentElement.parentElement.classList.remove('success');
