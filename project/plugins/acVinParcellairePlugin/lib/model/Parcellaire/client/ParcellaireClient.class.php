@@ -134,10 +134,13 @@ class ParcellaireClient extends acCouchdbClient {
         if ($parcellaire && $parcellaire->date == $date) {
             return $parcellaire;
         }
+        $parcellaire_previous = $parcellaire;
         $parcellaire = new Parcellaire();
         $parcellaire->initDoc($identifiant, $date);
         $parcellaire->source = $source;
-
+        if ($parcellaire_previous->exist('attribute_modifications')) {
+            $parcellaire->add("attribute_modifications", $parcellaire_previous->attribute_modifications);
+        }
         return $parcellaire;
     }
 
