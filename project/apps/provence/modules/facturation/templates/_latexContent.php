@@ -135,6 +135,11 @@
 
 <?php endforeach; ?>
 
+\small{Prélevé au nom et pour le compte de l'INAO défini à l'article L 642 13 du code rural} \\
+
+\small{INAO – Parc Tertiaire Valgora – Bat C 1er etage Avenue A.KASTKER – 83160 LA VALETTE}
+
+    & & &  \tabularnewline
     & & &  \tabularnewline
 
     <?php endif; ?>
@@ -168,14 +173,14 @@
 
 
 ~\\~\\
-\textit{En cas de retard de paiement des pénalités aux taux légal pourraient être appliquées conformément à l'article L441-6 du code du commerce.}
+\textit{En cas de retard de paiement des pénalités seront calculées sur la base de 1 fois et demi le taux d’intérêt légal par jour de retard. En outre une pénalité forfaitaire de 40 € sera due au titre des frais de recouvrement .}
 \\~\\~\\
 \CutlnPapillon
 \\
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{|>{\raggedright}m{18.5cm}|}
   \hline \\
-  Nom : \FACTUREDECLARANTRS \\
+  Nom : \FACTUREDECLARANTRS ~ - ~ <?php echo $facture->declarant->siret; ?> \\
   Client : \NUMADHERENT \\
   Facture : \NUMFACTURE \\
   	\begin{center}
