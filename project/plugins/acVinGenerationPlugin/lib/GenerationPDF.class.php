@@ -47,8 +47,9 @@ class GenerationPDF extends GenerationAbstract {
   }
 
   function generateAPDFForAPageId($pdf, $pageid) {
-    if (!count($pdf))
-      return null;
+    if (!$pdf) {
+        return null;
+    }
     $fileres = rand().".pdf";
     file_put_contents("/tmp/$fileres.sh", '/usr/bin/pdftk "'.$pdf.'" cat '.intval($pageid).' output "'.$fileres.'"');
     $str = system('bash /tmp/'.$fileres.'.sh 2>&1');

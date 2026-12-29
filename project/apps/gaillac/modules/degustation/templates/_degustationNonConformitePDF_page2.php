@@ -71,7 +71,9 @@
         <?php else: ?>
         <li>Mise en place d'une pratique oenologique permettant la disparition du défaut constaté</li>
         <?php endif ?>
-        <li>Déclassement du lot concerné en vin sans indication géographique (Vin de France)</li>
+        <?php if (str_contains($lot->id_document_provenance, 'CONDITIONNEMENT') === false): ?>
+            <li>Déclassement du lot concerné en vin sans indication géographique (Vin de France)</li>
+        <?php endif ?>
       </ul>
     </td>
   </tr>

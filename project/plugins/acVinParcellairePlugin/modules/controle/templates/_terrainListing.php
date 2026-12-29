@@ -23,8 +23,8 @@
 
                     </div>
             </div>
-            <div class="col-xs-2 text-right" :class="{ 'text-primary': controle.audit.saisie != 1 }">
-                <span class="glyphicon glyphicon-chevron-right h1"></span>
+            <div class="col-xs-2 text-right h1" :class="{ 'text-primary': controle.audit.saisie != 1 }">
+                <span class="glyphicon glyphicon-chevron-right"></span>
             </div>
         </div>
     </RouterLink>

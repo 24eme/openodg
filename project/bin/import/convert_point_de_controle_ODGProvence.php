@@ -134,7 +134,7 @@ for ($i = 1; $i < count($lines); $i++) {
         'plan' => strtolower($planAction) === 'oui',
         'mesure_traitement' => $mesureTraitement1,
         'modalite_verif_retour_conformite' => $modaliteVerif1,
-        'mesure_odg_ou_avpi' => $mesureOdgAvpi,
+        'mesure_odg_ou_oi' => $mesureOdgAvpi,
         'delais' => $delais,
         'terrain' => false,  // Valeur par défaut
         'documentaire' => false // Valeur par défaut

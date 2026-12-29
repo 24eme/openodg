@@ -331,7 +331,13 @@ class Habilitation extends BaseHabilitation implements InterfaceProduitsDocument
             $hash_produit = str_replace('/mentions/MA', '/mentions/DEFAUT', $hash_produit);
         }
 
-        $prodconf = $this->getConfiguration($date)->get('/declaration/'.$hash_produit);
+        try {
+            $prodconf = $this->getConfiguration($date)->get('/declaration/'.$hash_produit);
+        } catch(sfException $e) {
+            //Pour les VDN, il n'y a pas toujours la couleur au niveau de toutes les appellations
+            $hash_produit_mention = preg_replace('/\/couleurs\/.*/', '', $hash_produit);
+            $prodconf = $this->getConfiguration($date)->get('/declaration/'.$hash_produit_mention);
+        }
         $node = HabilitationConfiguration::getInstance()->getProduitAtHabilitationLevel($prodconf);
         if (!$node) {
             return false;

@@ -53,8 +53,8 @@ class ParcellaireAffectationAppellation extends BaseParcellaireAffectationAppell
     }
 
     static function sortParcellesByCommune($detail0, $detail1) {
-        $aK = $detail0->section.sprintf("%04d",$detail0->numero_parcelle);
-        $bK = $detail1->section.sprintf("%04d",$detail1->numero_parcelle);
+        $aK = str_pad($detail0->commune, 50, " ", STR_PAD_RIGHT).str_pad($detail0->section, 5, " ", STR_PAD_RIGHT).sprintf("%05d",$detail0->numero_parcelle);
+        $bK = str_pad($detail1->commune, 50, " ", STR_PAD_RIGHT).str_pad($detail1->section, 5, " ", STR_PAD_RIGHT).sprintf("%05d",$detail1->numero_parcelle);
         return strcmp($aK,$bK);
     }
 

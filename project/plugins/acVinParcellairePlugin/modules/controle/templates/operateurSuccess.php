@@ -1,6 +1,6 @@
 <ol class="breadcrumb">
   <li><a href="<?php echo url_for('controle_index'); ?>">Contrôles</a></li>
-  <li><a href="<?php echo url_for('controle_operateur', $etablissement); ?>"><?php echo $etablissement->raison_sociale; ?> (<?php echo $etablissement->identifiant ?> - <?php echo $controle->declarant->cvi ?>)</a></li>
+  <li><a href="<?php echo url_for('controle_operateur', $etablissement); ?>"><?php echo $etablissement->raison_sociale; ?> (<?php echo $etablissement->identifiant ?> - <?php echo $etablissement->cvi ?>)</a></li>
 </ol>
 
 <?php include_partial('etablissement/formChoice', array('form' => $form, 'action' => url_for('controle_etablissement_selection'), 'noautofocus' => true)); ?>
@@ -16,9 +16,9 @@
     <tr>
         <th>Campagne</th>
         <th>Type</th>
+        <th>Produit</th>
         <th>Date</th>
         <th class="text-center">Parcelles / Manquements</th>
-        <th></th>
         <th>Organisation</th>
         <th>Controles</th>
         <th>Manquements</th>
@@ -26,26 +26,27 @@
     <tr>
 <?php foreach($controles as $controle): ?>
     <tr>
-    <th><?php echo $controle->campagne; ?></th>
-    <th><?php echo $controle->type_tournee; ?></th>
-    <th>
+    <td><?php echo $controle->campagne; ?></td>
+    <td><?php echo $controle->type_tournee; ?></td>
+    <td><?php echo $controle->getPoolProduit('libelle'); ?></td>
+    <td>
         <?php if ($controle->date_tournee): ?><?php echo Date::francizeDate($controle->date_tournee); ?><?php else:?>A venir<?php endif; ?>
         <?php  if (! $controle->isControleCloture()): ?>
-            <a href="<?php echo url_for('controle_set_date_tournee', $controle); ?>" class="btn btn-sm"><span class="glyphicon glyphicon-edit"></span></a>
+            <a href="<?php echo url_for('controle_set_infos', $controle); ?>" class="btn btn-sm"><span class="glyphicon glyphicon-edit"></span></a>
         <?php endif;?>
-    </th>
+    </td>
     <td class="text-center"><?php echo count($controle->parcelles); ?> / <?php echo count($controle->manquements); ?></td>
     <?php  if (! $controle->isControleCloture()): ?>
         <?php if (!$controle->isPlanifie()): ?>
-            <td colspan="3"><a href="<?php echo url_for('controle_set_date_tournee', $controle); ?>" class="btn btn-sm btn-primary"><span class="glyphicon glyphicon-time"></span> Planifier le controle</a></td>
-        <?php else: ?>
+            <td><a href="<?php echo url_for('controle_set_infos', $controle); ?>" class="btn btn-sm btn-primary"><span class="glyphicon glyphicon-time"></span> Planifier</a></td>
             <td></td>
+        <?php else: ?>
             <td><a href="<?php echo url_for('controle_apporga', array('date' => $controle->date_tournee, 'agent_identifiant' => $controle->agent_identifiant)); ?>#/<?php echo $controle->_id; ?>" class="btn btn-sm <?php if($controle->getStatutComputed() == ControleClient::CONTROLE_STATUT_A_ORGANISER): ?>btn-primary<?php else: ?>btn-default<?php endif; ?>"><span class="glyphicon glyphicon-th-list"></span> Préparer    </a></td>
             <td><a href="<?php echo url_for('controle_appterrain', array('date' => $controle->date_tournee, 'agent_identifiant' => $controle->agent_identifiant)); ?>#/<?php echo $controle->_id; ?>" class="btn btn-sm <?php if($controle->getStatutComputed() == ControleClient::CONTROLE_STATUT_ORGANISE): ?>btn-primary<?php else: ?>btn-default<?php endif; ?>"><span class="glyphicon glyphicon-road"></span> Tournée</a></td>
         <?php endif; ?>
         <td><a href="<?php echo url_for('controle_liste_operateur_tournee', array('date' => $controle->date_tournee, 'agent_identifiant' => $controle->agent_identifiant)); ?>" class="btn btn-sm <?php if($controle->getStatutComputed() == ControleClient::CONTROLE_STATUT_TOURNEE_TERMINEE_AVEC_MANQUEMENTS_A_TRAITER): ?>btn-primary<?php else: ?>btn-default<?php endif; ?>"><span class="glyphicon glyphicon-cog"></span> Manquements</a></td>
     <?php else: ?>
-        <th colspan="4" class="text-center">Contrôle cloturé</th>
+        <td colspan="3" class="text-center"><strong>Contrôle cloturé</strong></td>
     <?php endif;?>
     <td>
         <small>
@@ -85,15 +86,7 @@
 <hr/>
 <div class="row">
     <div class="dropdown center-block" style="width: 250px;">
-      <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-        Enregistrer un nouveau controle
-        <span class="caret"></span>
-      </button>
-      <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
-        <?php foreach(ControleClient::getInstance()->getTypes() as $type): ?>
-        <li><a href="<?php echo url_for('controle_nouveau', $etablissement); ?>?type=<?php echo $type; ?>"><?php echo $type; ?></a></li>
-        <?php endforeach; ?>
-      </ul>
+      <a class="btn btn-default" type="button" href="<?php echo url_for('controle_nouveau', $etablissement); ?>">Enregistrer un nouveau controle</a>
     </div>
 </div>
 </div>

@@ -165,12 +165,12 @@ class ParcellaireConfiguration {
             return null;
         }
         if (isset($this->configuration['potentiel_de_production'])) {
-          foreach($this->configuration['potentiel_de_production'] as $k => $pp) {
-            $index = strpos($prod->getHash(), $pp['produit_hash']);
-            if (isset($pp['produit_hash']) && $index !== false) {
-                return $k;
+            foreach($this->configuration['potentiel_de_production'] as $k => $pp) {
+                if (!isset($pp['produit_hash'])) continue;
+                if (strpos($prod->getHash(), $pp['produit_hash']) !== false) {
+                    return $k;
+                }
             }
-          }
         }
         return null;
     }

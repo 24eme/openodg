@@ -13,7 +13,7 @@ class ParcellaireAffectationConfiguration extends DeclarationConfiguration {
 
     public function getCampagneDebutMois() {
 
-        return 1;
+        return DRevConfiguration::getInstance()->getCampagneDebutMois();
     }
 
     public function getModuleName() {
@@ -23,5 +23,21 @@ class ParcellaireAffectationConfiguration extends DeclarationConfiguration {
     public function getDateOuvertureConfigName() {
 
         return 'parcellaire';
+    }
+
+    public function getCurrentCampagne() {
+        if($this->getCampagneDebutMois() >=  8) {
+            return $this->getCampagneManager()->getCurrentNext();
+        }
+
+        return parent::getCurrentCampagne();
+    }
+
+    public function getCurrentPeriode() {
+        if($this->getCampagneDebutMois() >= 8) {
+            return $this->getCampagneManager()->getCurrentNextYearPeriode();
+        }
+
+        return parent::getCurrentPeriode();
     }
 }

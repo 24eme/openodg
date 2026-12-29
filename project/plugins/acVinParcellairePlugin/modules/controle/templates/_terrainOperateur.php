@@ -21,8 +21,8 @@
                     <label v-else class="label label-success" title="Nombre de constat" :class="{ 'label-warning': countConstatForThisParcelle(key) > 0 }">{{ countConstatForThisParcelle(key) }}</label>
                 </div>
             </div>
-            <div class="col-xs-2 text-right" :class="{ 'text-primary': parcelle.controle.saisie != 1 }">
-                <span class="glyphicon glyphicon-chevron-right h1"></span>
+            <div class="col-xs-2 text-right h1" :class="{ 'text-primary': parcelle.controle.saisie != 1 }">
+                <span class="glyphicon glyphicon-chevron-right"></span>
             </div>
         </div>
     </RouterLink>
