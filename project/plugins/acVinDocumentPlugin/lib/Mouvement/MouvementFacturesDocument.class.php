@@ -92,11 +92,13 @@ class MouvementFacturesDocument
             foreach($mouvementsFactures as $mouvementsFacture) {
                 foreach($mouvementsFacture as $mouvement) {
                     $cotisationHash = "/" . "cotisations" . "/". $mouvement->categorie . "/" . "details" . "/" . $mouvement->type_hash;
-
-                    if (array_key_exists($cotisationHash, $cotisationsArray)) {
-                        $cotisationsArray[$cotisationHash] += $mouvement->quantite;
-                    } else {
-                        $cotisationsArray[$cotisationHash] = $mouvement->quantite;
+                    if ($mouvement->taux) {
+                        if (array_key_exists($cotisationHash, $cotisationsArray)) {
+                            $cotisationsArray[$cotisationHash]['quantite'] += $mouvement->quantite;
+                            $cotisationsArray[$cotisationHash]['taux'] += $mouvement->taux;
+                        } else {
+                            $cotisationsArray[$cotisationHash] = array('quantite' => $mouvement->quantite, 'taux' => $mouvement->taux);
+                        }
                     }
                 }
             }
