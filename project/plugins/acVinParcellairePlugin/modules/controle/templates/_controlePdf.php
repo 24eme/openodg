@@ -23,7 +23,7 @@ table, th, td {
             <td colSpan="2" class="center-grey">FO-26<br/>Version : V7<br/>Date : 14/04/25</td>
         </tr>
         <tr>
-            <td colSpan="4" style="height: 40px;"><u>Type de contrôle : </u><br/><?php echo $controle->type_tournee ?></td>
+            <td colSpan="4" style="height: 40px;"><u>Type de contrôle : </u><br/><?php echo $controle->type_tournee ?> <?php echo $controle->getPoolProduit('libelle') ?></td>
             <td colSpan="4"><u>Activités : </u><br/><?php foreach ($controle->getActiviteClient() as $activite) {echo $activite . '   ';} ?></td>
         </tr>
         <tr>

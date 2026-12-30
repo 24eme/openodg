@@ -122,6 +122,10 @@
                 <div class="col-sm-12" style="margin-top: 5px;">
                     <textarea rows="2" class="form-control" :name="'obs_' + codeManquement" :id="'obs_' + codeManquement" v-model="constat.observations" placeholder="Observations"></textarea>
                 </div>
+                <div >
+                    <label :for="'img_' + codeManquement" style="margin-top: 5px;">Photo du manquement</label>
+                    <input :name="'img_' + codeManquement" ref="inputPhoto" :id="'img_' + codeManquement" type="file" accept="image/*" capture="environment" />
+                </div>
             </div>
         </div>
       </div>

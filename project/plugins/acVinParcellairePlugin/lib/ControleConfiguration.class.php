@@ -29,9 +29,17 @@ class ControleConfiguration extends DeclarationConfiguration {
       return sfConfig::get('app_controle_'.$type);
     }
 
-    public function getAllPointsDeControle()
+    public function getAllPointsDeControle($poolProduits = null)
     {
-        return $this->configuration['points_de_controle'];
+        if (!$poolProduits) {
+            return $this->configuration['points_de_controle'];
+        }
+        return array_filter(
+            $this->configuration['points_de_controle'],
+            function ($value) use ($poolProduits) {
+                return isset($value['pool_produits']) && in_array($poolProduits, $value['pool_produits']);
+            }
+        );
     }
 
     public function getLibellePointDeControle($clePointControle)
@@ -154,17 +162,15 @@ class ControleConfiguration extends DeclarationConfiguration {
         return $this->getConstat($numRtm)['documentaire'];
     }
 
-    public function hasProduitFilter() {
-        return isset($this->configuration['produit_filter']) && ($this->configuration['produit_filter']);
-    }
-
-    public function getProduitFilter() {
-        return $this->configuration['produit_filter'];
-    }
-
     public function getMesureOdgFromConstatId($numRtm)
     {
         return $this->getConstat($numRtm)['mesure_odg'];
+    }
+
+    public function getPoolProduits()
+    {
+        if (empty($this->configuration['pool_produits'])) return [];
+        return $this->configuration['pool_produits'];
     }
 
 }

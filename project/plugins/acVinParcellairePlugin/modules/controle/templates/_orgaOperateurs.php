@@ -8,6 +8,7 @@
         <tr>
             <th style="width: 0;"></th>
             <th>Opérateurs</th>
+            <th>Produit</th>
             <th class="text-center" style="width: 0;">Parcelles&nbsp;sélectionnées</th>
             <th class="text-center" style="width: 0;">Superficie&nbsp;sélectionnée</th>
             <th class="text-center" style="width: 0;">Heure&nbsp;de&nbsp;début</th>
@@ -22,6 +23,7 @@
                     <i class="glyphicon glyphicon-warning-sign text-warning" style="cursor:help" title="Données géographiques manquantes"></i>
                 </span>
             </td>
+            <td class="text-center">{{ controles[controle._id].produit_libelle }}</td>
             <td class="text-center">{{ nbParcellesSelectionnees(controle._id) }} / {{ nbParcelles(controle._id) }} <small>parcelle(s)</small></td>
             <td class="text-center">{{ pourcentageSelectionne(controle._id) }}%</td>
             <td class="text-center">{{ controles[controle._id].heure_tournee }}</td>

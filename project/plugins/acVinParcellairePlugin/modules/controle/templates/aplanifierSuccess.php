@@ -23,15 +23,16 @@
     <thead>
     <tr>
         <th class="col-xs-1">Date création</th>
-        <th class="col-xs-7">Opérateur</th>
+        <th class="col-xs-5">Opérateur</th>
         <th class="col-xs-2">Type de controle</th>
+        <th class="col-xs-2">Produit</th>
         <th class="col-xs-2"></th>
     </tr>
     </thead>
     <tbody>
 <?php foreach ($controles_a_planifier as $controle): ?>
     <?php
-        $hamza = array($controle->declarant->nom, $controle->identifiant, $controle->declarant->cvi, $controle->declarant->commune, 'secteur:'.$controle->secteur, $controle->type_tournee);
+        $hamza = array($controle->declarant->nom, $controle->identifiant, $controle->declarant->cvi, $controle->declarant->commune, 'secteur:'.$controle->secteur, $controle->type_tournee, $controle->getPoolProduit('libelle'));
         if ($controle->hasLiaisons()) {
             $caves = $controle->getLiaisonsLibellesArray()->getRawValue();
             $hamza = array_merge($hamza, array_map( fn($v): string => 'cave:'.$v, $caves ));
@@ -67,8 +68,9 @@
             <?php endif; ?>
         </td>
         <td><?php echo $controle->type_tournee; ?></td>
+        <td><?php echo $controle->getPoolProduit('libelle'); ?></td>
         <td class="text-right">
-            <a href="<?php echo url_for('controle_set_date_tournee', $controle); ?>" class="btn btn-sm btn-primary" target="_blank"><span class="glyphicon glyphicon-time"></span> Planifier le controle</a>
+            <a href="<?php echo url_for('controle_set_infos', $controle); ?>" class="btn btn-sm btn-primary" target="_blank"><span class="glyphicon glyphicon-time"></span> Planifier le controle</a>
         </td>
     </tr>
 <?php endforeach; ?>

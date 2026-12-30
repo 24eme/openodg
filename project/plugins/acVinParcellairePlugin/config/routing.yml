@@ -28,6 +28,36 @@ parcellaire_visualisation:
   requirements:
     sf_method: [get, post]
 
+parcelle_modification_delete:
+  url: /parcellaire/:id/modification/:parcelle_id/delete/:date
+  param: { module: parcellaire, action: parcelleModificationDelete }
+  class: ParcellaireRoute
+  options:
+    model:    Parcellaire
+    type:     object
+  requirements:
+    sf_method: [get]
+
+parcellaire_modification_view:
+  url: /parcellaire/:id/modifications
+  param: { module: parcellaire, action: parcelleModifications }
+  class: ParcellaireRoute
+  options:
+    model:    Parcellaire
+    type:     object
+  requirements:
+    sf_method: [get]
+
+parcellaire_parcelle_edit:
+  url: /parcellaire/:id/edit/:parcelle_id
+  param: { module: parcellaire, action: parcelleEdit }
+  class: ParcellaireRoute
+  options:
+    model:    Parcellaire
+    type:     object
+  requirements:
+    sf_method: [get, post]
+
 parcellaire_potentiel_visualisation:
   url: /parcellaire/potentieldeproduction/:id
   param: { module: parcellaire, action: potentieldeproduction }
@@ -188,9 +218,9 @@ controle_saveinlocalstorage:
     model:    Controle
     type:     object
 
-controle_set_date_tournee:
-  url: /controle/:id/setdate
-  param: { module: controle, action: setDateTournee }
+controle_set_infos:
+  url: /controle/:id/setinfos
+  param: { module: controle, action: setInfos }
   class: ControleRoute
   options:
     model:    Controle

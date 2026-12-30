@@ -519,6 +519,7 @@ class Facture extends BaseFacture implements InterfaceArchivageDocument, Interfa
         $declarant->commune = $doc->commune;
         $declarant->code_postal = $doc->code_postal;
         $declarant->raison_sociale = ($doc->exist('raison_sociale'))? $doc->raison_sociale : $doc->societe_informations->raison_sociale;
+        $declarant->siret = $doc->societe_informations->siret;
 
 		$this->code_comptable_client = preg_replace("/^[0]+/", "", $this->numero_adherent);
 

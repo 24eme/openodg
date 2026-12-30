@@ -26,6 +26,7 @@ class controleActions extends sfActions
                         'cooperatives' => [],
                         'date_tournee' => $c->date_tournee,
                         'agent' => $c->getAgent(),
+                        'produit' => $c->getPoolProduit('libelle'),
                         'type_tournee' => $c->type_tournee,
                         'statut' => $statut,
                         'ids' => []
@@ -66,8 +67,18 @@ class controleActions extends sfActions
         foreach(ControleClient::getInstance()->getTypes() as $type) {
             $this->nb_controles_by_types[$type] = 0;
         }
+        foreach(ControleConfiguration::getInstance()->getPoolProduits() as $poolProduits) {
+            if (!empty($poolProduits['libelle'])) {
+                $this->nb_controles_by_types[$poolProduits['libelle']] = 0;
+            }
+        }
         foreach($this->controles_a_planifier as $c) {
-            $this->nb_controles_by_types[$c->type_tournee]++;
+            if (isset($this->nb_controles_by_types[$c->type_tournee])) {
+                $this->nb_controles_by_types[$c->type_tournee]++;
+            }
+            if (isset($this->nb_controles_by_types[$c->getPoolProduit('libelle')])) {
+                $this->nb_controles_by_types[$c->getPoolProduit('libelle')]++;
+            }
             $this->nb_controles_by_types['Tous']++;
         }
     }
@@ -95,22 +106,10 @@ class controleActions extends sfActions
         if (!$this->parcellaire) {
             throw new sfException($this->etablissement->identifiant." n'a pas de pas de parcellaire");
         }
-        $this->controle = ControleClient::getInstance()->findOrCreate($this->etablissement->identifiant);
-        $type = $request->getParameter('type');
-        if (in_array($type, ControleClient::getInstance()->getTypes())) {
-            $this->controle->type_tournee = $type;
-        }else{
-            $this->controle->type_tournee = ControleClient::CONTROLE_TYPE_CONDITIONS;
-        }
+        $this->controle = ControleClient::getInstance()->newControle($this->etablissement->identifiant);
         $this->controle->save();
-
-        return $this->redirect('controle_operateur', $this->etablissement);
+        return $this->redirect('controle_set_infos', $this->controle);
     }
-
-
-
-
-
 
     private function getDataControlesByDateTourneeAndAgentAndSetControle($dateTournee, $agentIdentifiant)
     {
@@ -146,7 +145,6 @@ class controleActions extends sfActions
         $this->date_tournee = $request->getParameter('date');
         $this->agent_identifiant = $request->getParameter('agent_identifiant');
         $this->json = json_encode($this->getDataControlesByDateTourneeAndAgentAndSetControle($this->date_tournee, $this->agent_identifiant), JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
-        $this->points_de_controle = json_encode(ControleConfiguration::getInstance()->getAllPointsDeControle(), JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
         $this->setLayout('appLayout');
     }
 
@@ -165,16 +163,17 @@ class controleActions extends sfActions
         return $this->redirect('controle_index');
     }
 
-    public function executeSetDateTournee(sfWebRequest $request)
+    public function executeSetInfos(sfWebRequest $request)
     {
         $this->controle = $this->getRoute()->getControle();
         $this->agents = ControleClient::getAllAgents();
-        if (!$request->getParameter('date_tournee')) {
+        if (!$request->getParameter('type_tournee')) {
             return sfView::SUCCESS;
         }
         $this->controle->date_tournee = $request->getParameter('date_tournee');
         $this->controle->type_tournee = $request->getParameter('type_tournee');
         $this->controle->agent_identifiant = $request->getParameter('agent_identifiant');
+        $this->controle->type_produit = $request->getParameter('type_produit');
         $this->controle->save();
         return $this->redirect('controle_operateur', $this->controle->getEtablissementObject());
     }

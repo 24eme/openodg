@@ -366,4 +366,8 @@ class ParcellaireParcelle extends BaseParcellaireParcelle {
     public function isRealParcelleIdFromParcellaire() {
         return $this->_get('parcelle_id') && strpos($this->_get('parcelle_id'), '-X') === false;
     }
+
+    public function isModified() {
+        return $this->exist('modified') && $this->_get('modified');
+    }
 }

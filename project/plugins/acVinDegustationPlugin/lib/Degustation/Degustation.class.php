@@ -1211,24 +1211,25 @@ class Degustation extends BaseDegustation implements InterfacePieceDocument, Int
 			$a_data = '';
 			$b_data = '';
 			foreach($this->array_tri as $t) {
+                $reverse = preg_match('/_inverse$/', $t) ? -1 : 1;
 				$a_data .= $a->getValueForTri($t);
 				$b_data .= $b->getValueForTri($t);
 				if ( $t == DegustationClient::DEGUSTATION_TRI_NUMERO_ANONYMAT){
 					$cmp = $a_data-$b_data;
 					if ($cmp !=0) {
-						return $cmp;
+						return $cmp * $reverse;
 					}
 				}
                 elseif ( $t == DegustationClient::DEGUSTATION_TRI_GENRE || $t == DegustationClient::DEGUSTATION_TRI_MILLESIME) {
                     $cmp = strcmp($a_data, $b_data);
 					if ($cmp) {
-						return $cmp*-1;
+						return $cmp * $reverse;
 					}
                 }
 				else{
 					$cmp = strcmp($a_data, $b_data);
 					if ($cmp) {
-						return $cmp;
+						return $cmp * $reverse;
 					}
 				}
 			}

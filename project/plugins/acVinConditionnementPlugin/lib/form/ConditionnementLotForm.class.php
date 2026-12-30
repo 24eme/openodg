@@ -34,5 +34,24 @@ class ConditionnementLotForm extends LotForm
         }
     }
 
+    public function getProduits()
+    {
+        $produits = array();
+        $has_all_produits = $this->all_produits || (($this->getObject()->getDocument()->type == ConditionnementClient::TYPE_MODEL) && ConditionnementConfiguration::getInstance()->hasAllProduits());
+        foreach ($this->getObject()->getDocument()->getConfigProduits() as $produit) {
+            if(!$has_all_produits && !$produit->isRevendicationParLots()) {
+                continue;
+            }
+            if (!$produit->isActif() && !(strpos($produit->getHash(), '/VMQ/') === false || strpos($produit->getHash(), '/MOU/') === false || strpos($produit->getHash(), '/EFF/') === false)) {
+                continue;
+            }
+            if ($produit->isActif() && strpos($produit->getHash(), '/VDB/')) {
+                continue;
+            }
+            $produits[$produit->getHash()] = $produit->getLibelleComplet();
+        }
+        return array_merge(array('' => ''), $produits);
+    }
+
 
 }

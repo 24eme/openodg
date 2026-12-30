@@ -138,7 +138,8 @@
             if (!items.length) return '';
             const [y, m, d] = items[0].date_tournee.split('-');
             const agent = items[0].agent_libelle;
-            return `Tournée du ${d}/${m}/${y} par ${agent}`;
+            const produit = items[0].produit_libelle;
+            return `Tournée ${produit} du ${d}/${m}/${y} par ${agent}`;
         },
         hasWarningGeojson(controleId) {
             return this.warningGeojson.includes(controleId)

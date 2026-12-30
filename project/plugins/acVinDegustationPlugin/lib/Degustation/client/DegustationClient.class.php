@@ -10,6 +10,7 @@ class DegustationClient extends acCouchdbClient implements FacturableClient {
     const DEGUSTATION_TRI_GENRE = "genre";
     const DEGUSTATION_TRI_LIEU = "lieu";
     const DEGUSTATION_TRI_COULEUR = "couleur";
+    const DEGUSTATION_TRI_COULEUR_INVERSE = "couleur_inverse";
     const DEGUSTATION_TRI_CEPAGE = "cepage";
     const DEGUSTATION_TRI_MILLESIME = "millesime";
     const DEGUSTATION_TRI_OPERATEUR = 'operateur';

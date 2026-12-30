@@ -11,14 +11,14 @@
         <?php include_metas() ?>
         <?php include_title() ?>
 
-        <link rel="shortcut icon" type="image/x-icon" href="/favico_provence.ico" />
-        <link rel="icon" type="image/x-icon" href="/favico_provence.ico" />
-        <link rel="icon" type="image/png" href="/favico_provence.png" />
+        <link rel="shortcut icon" type="image/x-icon" href="/favico_rhone.ico" />
+        <link rel="icon" type="image/x-icon" href="/favico_rhone.ico" />
+        <link rel="icon" type="image/png" href="/favico_rhone.png" />
 
         <?php include_stylesheets() ?>
 
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700,600" rel="stylesheet" type="text/css">
-        <link href="/css/style_provence.css" rel="stylesheet" type="text/css">
+        <link href="/css/style_rhone.css.css" rel="stylesheet" type="text/css">
         <link rel="stylesheet" type="text/css" media="screen" href="/js/lib/leaflet/leaflet.css" />
         <link rel="stylesheet" type="text/css" media="screen" href="/js/lib/leaflet/marker.css" />
         <link rel="stylesheet" type="text/css" media="screen" href="/js/lib/leaflet-gps/dist/leaflet-gps.min.css" />
