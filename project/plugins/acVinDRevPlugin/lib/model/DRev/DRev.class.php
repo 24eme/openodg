@@ -2053,8 +2053,14 @@ class DRev extends BaseDRev implements InterfaceProduitsDocument, InterfaceVersi
           $mouvement->detail_libelle = str_replace(array('%millesime_precedent%', '%millesime_courant%'), array($this->getPeriode() - 1, $this->getPeriode()), $mouvement->detail_libelle);
 
           $cle = str_replace(['%detail_identifiant%', '%millesime%'], [$mouvement->detail_identifiant, $this->getPeriode()], $cotisation->getHash());
-          if(isset($cotisationsPrec[$cle]) && $cotisation->getConfigCallback() != 'getVolumeRevendiqueNumeroDossier') {
-              $mouvement->quantite = $mouvement->quantite - $cotisationsPrec[$cle];
+          if($mouvement->quantite && isset($cotisationsPrec[$cle]) && $cotisation->getConfigCallback() != 'getVolumeRevendiqueNumeroDossier') {
+              $mouvement->quantite = $mouvement->quantite - $cotisationsPrec[$cle]['quantite'];
+              if ($mouvement->quantite && $cotisationsPrec[$cle]['taux'] && ($mouvement->taux != $cotisationsPrec[$cle]['taux'])) {
+                  throw new sfException('cas du taux qui change pas géré : '.$this->_id.' '.$cle);
+              }
+          }
+          if (!$mouvement->taux) {
+              $mouvement->quantite = 0;
           }
 
           if($this->hasVersion() && !$mouvement->quantite) {
