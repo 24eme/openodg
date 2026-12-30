@@ -8,6 +8,7 @@ class DegustationTriTableForm extends BaseForm
         DegustationClient::DEGUSTATION_TRI_GENRE => 'Genre',
         DegustationClient::DEGUSTATION_TRI_LIEU => 'Lieu',
         DegustationClient::DEGUSTATION_TRI_COULEUR => 'Couleur',
+        DegustationClient::DEGUSTATION_TRI_COULEUR_INVERSE => 'Couleur (inverse)',
         DegustationClient::DEGUSTATION_TRI_CEPAGE => 'Cépage',
         DegustationClient::DEGUSTATION_TRI_MILLESIME => 'Millesime',
         DegustationClient::DEGUSTATION_TRI_OPERATEUR => 'Opérateur',

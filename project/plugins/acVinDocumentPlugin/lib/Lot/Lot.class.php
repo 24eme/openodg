@@ -324,7 +324,7 @@ abstract class Lot extends acCouchdbDocumentTree
         if ($type == DegustationClient::DEGUSTATION_TRI_APPELLATION) {
             return $this->getConfig()->getAppellation()->getKey();
         }
-        if ($type == DegustationClient::DEGUSTATION_TRI_COULEUR) {
+        if (strpos($type, DegustationClient::DEGUSTATION_TRI_COULEUR) === 0) {
             return $this->getConfig()->getCouleur()->getKey();
         }
         if ($type == DegustationClient::DEGUSTATION_TRI_GENRE) {
