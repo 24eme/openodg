@@ -95,9 +95,14 @@ class MouvementFacturesDocument
                     if ($mouvement->taux) {
                         if (array_key_exists($cotisationHash, $cotisationsArray)) {
                             $cotisationsArray[$cotisationHash]['quantite'] += $mouvement->quantite;
-                            $cotisationsArray[$cotisationHash]['taux'] += $mouvement->taux;
+                            if ($mouvement->taux) {
+                                $cotisationsArray[$cotisationHash]['taux'][$mouvement->taux] = $mouvement->taux;
+                            }
                         } else {
-                            $cotisationsArray[$cotisationHash] = array('quantite' => $mouvement->quantite, 'taux' => $mouvement->taux);
+                            $cotisationsArray[$cotisationHash] = array('quantite' => $mouvement->quantite, 'taux' => []);
+                            if ($mouvement->taux) {
+                                $cotisationsArray[$cotisationHash]['taux'][$mouvement->taux] = $mouvement->taux;
+                            }
                         }
                     }
                 }
